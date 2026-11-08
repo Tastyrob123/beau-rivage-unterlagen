@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grand Beau-Rivage Interlaken — Unterlagen zum Neubau der Website</title>
+<link rel="icon" type="image/png" href="assets/br-logo-gold.png">
+<link rel="preload" href="assets/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero-haus.webp" as="image">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('assets/cormorant-garamond-400-italic.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('assets/cormorant-garamond-400.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('assets/cormorant-garamond-500.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('assets/cormorant-garamond-600.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('assets/inter-400.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('assets/inter-500.woff2') format('woff2');}
+@font-face{font-family:'Lineal';font-style:normal;font-weight:500;font-display:swap;src:url('assets/lineal-medium.woff2') format('woff2');}
+
+:root{
+  --schrift:#ece8e0;
+  --leise:#8f897f;
+  --gold:#c2a468;
+  --gold-hell:#e2cfa4;
+  --sand:#9e947f;
+  --linie:rgba(194,164,104,.20);
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-snap-type:none;}   /* KEIN Einrasten: das Einrasten zog kleine Mausrad-Schritte immer wieder auf denselben Punkt zurück — die Fahrt blieb stehen (gemessen 14.08.2026) */
+body{
+  background:#000;color:var(--schrift);
+  font-family:var(--sans);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;}
+a{color:inherit;}
+
+/* Das Haus hinter der Startseite — verschwindet, sobald die Fahrt beginnt */
+.raum{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:#0a0b0c url('assets/hero-haus.webp') center center / cover no-repeat;
+}
+.schleier{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(78% 26% at 50% 63%, rgba(4,6,8,.72) 0%, rgba(4,6,8,.34) 58%, rgba(4,6,8,0) 100%),
+    radial-gradient(70% 30% at 50% 20%, rgba(4,6,8,.66) 0%, rgba(4,6,8,.28) 60%, rgba(4,6,8,0) 100%),
+    linear-gradient(180deg, rgba(4,6,8,.42) 0%, rgba(4,6,8,.22) 34%, rgba(4,6,8,.30) 62%, rgba(4,6,8,.82) 92%, #000 100%);
+}
+
+.unten-raum{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:#000 url('assets/terrasse-aare.webp') center 50% / cover no-repeat;
+}
+.unten-schleier{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg, #000 0%, rgba(0,0,0,.46) 16%, rgba(0,0,0,.46) 84%, #000 100%);
+}
+.blatt{max-width:1180px;margin:0 auto;padding:0 40px;position:relative;z-index:2;}
+.schmal{max-width:740px;}
+
+/* ---------- Startseite ---------- */
+header{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;
+  text-align:center;padding:14vh 0 90px;
+}
+header img.logo{width:250px;height:auto;margin:0 auto 46px;
+  filter:drop-shadow(0 6px 26px rgba(0,0,0,.85)) drop-shadow(0 2px 8px rgba(0,0,0,.6));}
+header h1{
+  font-family:var(--serif);font-weight:500;font-size:clamp(42px,7vw,74px);
+  letter-spacing:.045em;line-height:1.08;color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.55), 0 4px 18px rgba(0,0,0,.75), 0 10px 46px rgba(0,0,0,.85);
+}
+header .untertitel{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(22px,3.6vw,31px);color:var(--gold-hell);margin-top:20px;letter-spacing:.02em;
+  text-shadow:0 1px 3px rgba(0,0,0,.6), 0 3px 16px rgba(0,0,0,.8), 0 8px 38px rgba(0,0,0,.85);
+}
+header .zierlinie{
+  width:1px;height:64px;margin:42px auto 0;
+  background:linear-gradient(180deg, rgba(194,164,104,0), rgba(194,164,104,.8), rgba(194,164,104,0));
+}
+header .intro{
+  max-width:760px;margin:42px auto 0;font-size:17.5px;text-align:center;color:#f2eee6;
+  text-shadow:0 1px 3px rgba(0,0,0,.6), 0 2px 14px rgba(0,0,0,.85), 0 6px 30px rgba(0,0,0,.8);
+}
+header .hinweis{margin-top:46px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+
+/* ---------- Die Fahrt ---------- */
+.fahrt{position:relative;z-index:1;}
+.raste{position:absolute;left:0;width:1px;scroll-snap-align:start;pointer-events:none;}
+.buehne{position:fixed;inset:0;overflow:hidden;z-index:1;}
+.buehne.aus{visibility:hidden;}
+
+.emblem{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(46vh,420px);height:auto;opacity:.35;z-index:0;pointer-events:none;
+}
+.szene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;}
+.spur{position:relative;width:0;height:0;transform-style:preserve-3d;will-change:transform;}
+
+.karte{
+  position:absolute;display:block;text-decoration:none;
+  transform-style:preserve-3d;background:#fff;
+  box-shadow:0 25px 50px -12px rgba(0,0,0,.75);
+  will-change:transform,opacity;
+}
+.karte img{width:100%;height:100%;object-fit:cover;}
+.karte .nummer{
+  position:absolute;top:-26px;left:0;font-family:var(--sans);font-size:11px;
+  letter-spacing:.18em;color:rgba(255,255,255,.55);
+}
+
+/* Links im freien Raum: der Name des Dokuments, über das gefahren wird */
+.tafel{
+  position:absolute;left:10vw;top:15vh;z-index:50;pointer-events:none;
+  width:min(28vw,440px);text-align:center;
+}
+.tafel-emblem{
+  display:block;width:142px;height:auto;margin:0 auto 22px;
+  opacity:0;transform:translateY(30px);
+}
+.tafel.sichtbar .tafel-emblem{
+  opacity:.92;transform:none;
+  transition:opacity 1.1s cubic-bezier(.22,.61,.36,1), transform 1.1s cubic-bezier(.22,.61,.36,1);
+}
+.tafel .titel{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(2.4rem,4vw,4rem);line-height:1.04;letter-spacing:.015em;
+  color:#fff;
+  opacity:0;transform:translateY(30px);
+  transition:opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1);
+}
+.tafel .inhalt{
+  list-style:none;margin-top:24px;display:inline-block;text-align:left;
+  opacity:0;transform:translateY(30px);
+  transition:opacity .7s cubic-bezier(.22,.61,.36,1) .08s, transform .7s cubic-bezier(.22,.61,.36,1) .08s;
+}
+.tafel .inhalt li{
+  position:relative;padding-left:20px;margin-top:10px;
+  font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.82);
+}
+.tafel .inhalt li::before{
+  content:'';position:absolute;left:0;top:.72em;width:9px;height:1px;background:var(--gold);
+}
+.tafel .art{
+  font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold);margin-top:22px;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .7s cubic-bezier(.22,.61,.36,1) .14s, transform .7s cubic-bezier(.22,.61,.36,1) .14s;
+}
+.tafel .warten{
+  position:absolute;top:130px;left:0;width:100%;
+  font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,1.9vw,1.7rem);
+  color:rgba(255,255,255,.38);
+  transition:opacity .5s ease;
+}
+.tafel.sichtbar .titel,.tafel.sichtbar .inhalt,.tafel.sichtbar .art{opacity:1;transform:translateY(0);}
+.tafel.reset .titel,.tafel.reset .inhalt,.tafel.reset .art,.tafel.reset .tafel-emblem{transition:none !important;}
+.tafel.sichtbar .warten{opacity:0;}
+
+.surf-hinweis{
+  position:absolute;bottom:3vw;right:3vw;z-index:50;
+  font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+}
+
+/* Liste statt Fahrt — Handy / Geräte ohne Maus */
+.liste{display:none;}
+
+/* ---------- Schluss ---------- */
+section.text{padding:80px 0;position:relative;z-index:2;}
+section.text + section.text{border-top:1px solid var(--linie);}
+h2.abschnitt{
+  font-family:var(--serif);font-weight:500;font-size:clamp(29px,4.4vw,40px);
+  letter-spacing:.03em;margin-bottom:40px;text-align:center;
+  text-shadow:0 1px 3px rgba(0,0,0,.55), 0 4px 20px rgba(0,0,0,.8), 0 10px 44px rgba(0,0,0,.8);
+}
+.punkte .punkt-titel,section.text p.flatt,.punkte .punkt p,.faq summary,.faq .antwort{
+  text-shadow:0 1px 3px rgba(0,0,0,.6), 0 2px 14px rgba(0,0,0,.75);
+}
+footer .name,footer .firma{text-shadow:0 1px 3px rgba(0,0,0,.6), 0 3px 18px rgba(0,0,0,.8);}
+/* Die Arbeit in Zahlen — ruhige Reihe, nichts bewegt sich */
+.zahlen{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:44px;
+  max-width:1000px;margin:0 auto;
+}
+.zahl{border-top:1px solid var(--linie);padding:24px 0 0;}
+.zahl-wert{
+  display:block;font-family:var(--serif);font-weight:400;
+  font-size:clamp(40px,5vw,58px);line-height:1;color:var(--gold-hell);
+  letter-spacing:.01em;font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 3px rgba(0,0,0,.6), 0 4px 20px rgba(0,0,0,.8);
+}
+.zahl-zeile{
+  display:block;margin-top:14px;font-size:14.5px;line-height:1.55;color:#cdc7bc;
+  text-shadow:0 1px 3px rgba(0,0,0,.6), 0 2px 14px rgba(0,0,0,.75);
+}
+@media (max-width:900px){
+  .zahlen{grid-template-columns:1fr 1fr;gap:34px;}
+}
+@media (max-width:520px){
+  .zahlen{grid-template-columns:1fr;gap:26px;}
+  .zahl{padding-top:18px;}
+}
+/* Kontakt: zwei Wege, beide mit der Angabe im Klartext */
+.kontakt{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:18px;
+  margin:44px auto 0;max-width:760px;
+}
+.kontakt-weg{
+  display:flex;align-items:center;gap:15px;
+  padding:16px 26px 16px 20px;text-decoration:none;
+  border:1px solid var(--linie);border-radius:3px;
+  background:rgba(10,12,18,.42);
+  transition:border-color .25s ease, background .25s ease;
+}
+.kontakt-weg:hover{border-color:var(--gold);background:rgba(194,164,104,.10);}
+.kontakt-symbol{display:flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;}
+.kontakt-symbol svg{width:20px;height:20px;fill:var(--gold);display:block;}
+.kontakt-weg:hover .kontakt-symbol svg{fill:var(--gold-hell);}
+.kontakt-text{display:block;text-align:left;}
+/* Geschlossen zeigt der Knopf nur das Wort — Adresse und Nummer erscheinen
+   erst nach einem Klick, der zweite Klick löst dann E-Mail bzw. Anruf aus */
+.kontakt-zeig{
+  display:block;font-family:var(--sans);font-size:16px;
+  letter-spacing:.01em;color:#fff;white-space:nowrap;
+  text-shadow:0 1px 3px rgba(0,0,0,.6), 0 2px 14px rgba(0,0,0,.75);
+}
+.kontakt-art{
+  display:none;font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--sand);
+}
+.kontakt-wert{
+  display:none;margin-top:3px;font-family:var(--sans);font-size:16px;
+  letter-spacing:.01em;color:#fff;white-space:nowrap;
+  text-shadow:0 1px 3px rgba(0,0,0,.6), 0 2px 14px rgba(0,0,0,.75);
+}
+.kontakt-weg.offen .kontakt-zeig{display:none;}
+.kontakt-weg.offen .kontakt-art{display:block;}
+.kontakt-weg.offen .kontakt-wert{display:block;}
+@media (max-width:560px){
+  .kontakt{flex-direction:column;align-items:stretch;gap:12px;}
+  .kontakt-wert{font-size:15px;white-space:normal;}
+}
+.punkte{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:1000px;margin:0 auto;align-items:start;}
+.punkte .punkt{border-top:1px solid var(--linie);padding:26px 0 0;margin:0;}
+section.text .mitte{text-align:center;max-width:760px;margin:0 auto;}
+.punkt{padding:26px 0;border-top:1px solid var(--linie);}
+
+.punkt .punkt-titel{font-weight:500;margin-bottom:6px;}
+.punkt p{color:#cdc7bc;}
+section.text p.flatt{font-size:17px;color:#efeae1;}
+.faq{max-width:640px;margin:26px auto 0;}
+.faq details{border-top:1px solid var(--linie);}
+.faq details:last-of-type{border-bottom:1px solid var(--linie);}
+.faq summary{
+  list-style:none;cursor:pointer;padding:22px 34px 22px 0;position:relative;
+  font-family:var(--serif);font-weight:500;font-size:clamp(18px,1.9vw,21px);
+  letter-spacing:.02em;color:#fff;line-height:1.3;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{
+  content:'';position:absolute;right:6px;top:32px;
+  width:11px;height:11px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);
+  transform:rotate(45deg);transition:transform .3s ease;
+}
+.faq details[open] summary::after{transform:rotate(225deg);}
+.faq summary:hover{color:var(--gold-hell);}
+.faq .antwort{padding:0 0 24px;color:#cdc7bc;font-size:15.5px;}
+footer{padding:62px 0 74px;text-align:center;border-top:1px solid var(--linie);position:relative;z-index:2;}
+footer img.marke{width:46px;height:auto;margin:0 auto 4px;opacity:.95;}
+footer .name{font-family:'Lineal',var(--sans);font-weight:500;font-size:16px;letter-spacing:.28em;text-transform:uppercase;color:#fff;line-height:1.2;}
+footer .firma{font-family:'Lineal',var(--sans);font-weight:500;color:var(--sand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-top:4px;}
+footer .kanaele{display:flex;justify-content:center;gap:14px;margin-top:20px;}
+footer .kanaele a,footer .kanaele .kanal-ohne{
+  display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.06);
+  transition:transform .3s cubic-bezier(.22,.61,.36,1), background .3s ease;
+}
+footer .kanaele a:hover{transform:translateY(-3px);background:rgba(255,255,255,.12);}
+footer .kanaele .kanal-ohne{cursor:default;opacity:.55;}
+footer .kanaele svg{width:18px;height:18px;display:block;}
+footer .kanaele a,footer .kanaele .kanal-ohne{color:var(--sand);}
+footer .kanaele a:hover{color:var(--gold);}
+footer .kanaele svg,footer .kanaele svg path{fill:currentColor !important;}
+
+/* ═══ Gebundene Mappe: Rücken und Blockdicke auf jeder Karte ═══ */
+.karte .ruecken{
+  position:absolute;left:0;top:0;width:26px;height:100%;
+  background:linear-gradient(90deg,#171a2c 0%,#252a45 42%,#1b1f33 100%);
+  transform:translateZ(0.5px);
+  box-shadow:inset -1px 0 0 rgba(0,0,0,.5), inset 1px 0 0 rgba(255,255,255,.06);
+}
+.karte .ruecken img{
+  width:15px;height:auto;margin:14px auto 0;opacity:.9;display:block;
+}
+
+/* ═══ Buchansicht ═══ */
+.buch{position:fixed;inset:0;z-index:200;visibility:hidden;}
+.buch.an{visibility:visible;}
+.buch-grund{
+  position:absolute;inset:0;z-index:0;
+  background:#06070a url('assets/hero-haus.webp') center center / cover no-repeat;
+  opacity:0;transition:opacity .95s cubic-bezier(.22,.61,.36,1);
+}
+.buch.an .buch-grund{opacity:1;}
+.buch-kopf,.buch-fuss{opacity:0;transition:opacity .7s ease .3s;}
+.buch.an .buch-kopf,.buch.an .buch-fuss{opacity:1;}
+.buch.an{visibility:visible;opacity:1;transition:opacity .7s ease, visibility 0s;}
+.buch-grund::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 45%, rgba(6,7,10,.78) 0%, rgba(4,5,7,.90) 55%, rgba(0,0,0,.96) 100%);
+}
+.buch-buehne{z-index:1;}
+.buch-kopf,.buch-fuss,.buch-pfeil{z-index:9;}
+.buch-koerper{transform-style:preserve-3d;}
+/* Eine Seite ist eine geschlossene Fläche: Bild und Bindung werden IN die Seite
+   gezeichnet und machen jede Bewegung mit. Als eigener Raum (preserve-3d)
+   wurden ihre Kinder zu eigenständigen Ebenen — beim Anflug blieb die Bindung
+   am Zielort stehen, während die Seite noch flog. */
+.seite{transform-style:flat;backface-visibility:hidden;}
+.buch-kopf{
+  position:absolute;top:0;left:0;right:0;height:74px;z-index:6;
+  display:flex;align-items:center;justify-content:space-between;padding:0 26px;
+}
+.buch-kopf .knopf{
+  display:flex;align-items:center;gap:9px;
+  background:none;border:1px solid var(--linie);border-radius:999px;
+  color:var(--sand);font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  padding:10px 18px;cursor:pointer;text-decoration:none;
+  transition:color .3s ease,border-color .3s ease;
+}
+.buch-kopf .knopf:hover{color:var(--gold);border-color:var(--gold);}
+.buch-titel{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-family:var(--serif);font-size:19px;letter-spacing:.04em;color:#fff;white-space:nowrap;
+}
+.buch-buehne{position:absolute;inset:74px 0 66px;display:flex;align-items:center;justify-content:center;perspective:2600px;}
+.buch-koerper{
+  position:relative;transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.22,.61,.36,1), opacity .5s ease;
+}
+/* Papiergrund: Eine frisch gebaute Seite, deren Bild noch lädt, zeigt ruhiges
+   Papier — nie die abgelöste Seite darunter (deren blauer Rücken schien beim
+   Öffnen in der Mitte durch) und nie Leere. */
+.seite{
+  position:absolute;top:0;background:#f7f4ee;overflow:hidden;
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.85);
+}
+.seite img{width:100%;height:100%;object-fit:contain;display:block;}
+.seite.links{right:50%;}
+.seite.rechts{left:50%;}
+.deckel-ruecken{
+  position:absolute;left:0;top:0;bottom:0;width:7.5%;z-index:2;
+  background:linear-gradient(90deg,#171a2c 0%,#252a45 42%,#1b1f33 100%);
+  box-shadow:inset -1px 0 0 rgba(0,0,0,.5), inset 1px 0 0 rgba(255,255,255,.06);
+}
+.deckel-ruecken img{display:block;width:52%;height:auto;margin:20px auto 0;opacity:.9;}
+
+/* Der Bundschatten gehört zum Buch und bleibt beim Blättern stehen */
+.buch-koerper::after{
+  content:'';position:absolute;top:0;bottom:0;left:50%;width:76px;margin-left:-38px;
+  pointer-events:none;z-index:3;
+  background:linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.14) 42%, rgba(0,0,0,.17) 50%, rgba(0,0,0,.14) 58%, rgba(0,0,0,0) 100%);
+}
+.buch-koerper.oben-gebunden::after,.buch-koerper.zu::after{display:none;}
+/* Das wandernde Blatt wirft einen eigenen Schatten, der mit der Drehung kommt und geht */
+.blatt-um .wurf{
+  position:absolute;inset:0;pointer-events:none;background:#000;opacity:0;
+}
+@keyframes wurfschatten{
+  0%{opacity:0;} 30%{opacity:.10;} 50%{opacity:.16;} 70%{opacity:.10;} 100%{opacity:0;}
+}
+.seite.leer{background:linear-gradient(90deg,#f2efe8,#fbf9f5);}
+.seite.leer.links{background:linear-gradient(270deg,#f2efe8,#fbf9f5);}
+.verweis{position:absolute;display:block;border-radius:2px;transition:background .2s ease;}
+.verweis:hover{background:rgba(194,164,104,.28);box-shadow:0 0 0 2px rgba(194,164,104,.55);}
+.blatt-um{
+  position:absolute;top:0;left:50%;transform-style:preserve-3d;
+  transform-origin:left center;z-index:5;
+}
+/* Die Drehung läuft in zwei Hälften: bis zur Kante und ab der Kante.
+   Der Inhaltswechsel hängt am Ende der ersten Hälfte — nicht an einer Uhr.
+   Eine Uhr feuert unter Last zu früh oder zu spät, und die Seite sprang
+   sichtbar um oder fiel scheinbar zurück. */
+/* Der kleine Tiefenabstand (1.5px zum Betrachter) hält das Blatt in jeder Lage
+   klar VOR den liegenden Seiten — am Ende der Drehung liegt es sonst exakt in
+   deren Ebene, und wer dann oben gezeichnet wird, ist Sache des Zufalls. */
+@keyframes blattVorA{
+  from {transform:translateZ(1.5px) rotateY(0deg);}
+  to   {transform:translateZ(1.5px) rotateY(-90deg);}
+}
+@keyframes blattVorB{
+  from {transform:translateZ(1.5px) rotateY(-90deg);}
+  to   {transform:translateZ(1.5px) rotateY(-180deg);}
+}
+@keyframes blattZurueckA{
+  from {transform:translateZ(1.5px) rotateY(-180deg);}
+  to   {transform:translateZ(1.5px) rotateY(-90deg);}
+}
+@keyframes blattZurueckB{
+  from {transform:translateZ(1.5px) rotateY(-90deg);}
+  to   {transform:translateZ(1.5px) rotateY(0deg);}
+}
+@keyframes blattHochVor{
+  0%   {transform:rotateX(0deg) translateZ(0);}
+  50%  {transform:rotateX(90deg) translateZ(22px);}
+  100% {transform:rotateX(180deg) translateZ(0);}
+}
+@keyframes blattHochZurueck{
+  0%   {transform:rotateX(180deg) translateZ(0);}
+  50%  {transform:rotateX(90deg) translateZ(22px);}
+  100% {transform:rotateX(0deg) translateZ(0);}
+}
+/* Oben gebundene Blätter drehen nur bis zur Kante und kommen von der Kante:
+   die zweite Hälfte der vollen Drehung zeigte die Rückseite spiegelverkehrt —
+   das Blatt schien zurückzufallen, bevor es verschwand. */
+@keyframes blattHochVorHalb{
+  0%   {transform:translateZ(1.5px) rotateX(0deg);opacity:1;}
+  82%  {opacity:1;}
+  100% {transform:translateZ(1.5px) rotateX(97deg) translateZ(22px);opacity:0;}
+}
+@keyframes blattHochZurueckHalb{
+  0%   {transform:translateZ(1.5px) rotateX(97deg) translateZ(22px);opacity:0;}
+  18%  {opacity:1;}
+  100% {transform:translateZ(1.5px) rotateX(0deg);opacity:1;}
+}
+.blatt-um.oben{left:0;top:0;transform-origin:center top;}
+.blatt-um.schmal{left:0;transform-origin:left center;}
+.buch-koerper.oben-gebunden .seite.rechts{left:0;border-left:none;}
+.buch-koerper.oben-gebunden::before{
+  content:'';position:absolute;left:6%;right:6%;top:-13px;height:9px;z-index:6;
+  background:linear-gradient(180deg,#252a45,#141726);border-radius:3px 3px 0 0;
+  box-shadow:0 2px 6px rgba(0,0,0,.6);
+}
+
+/* Papier: das Blatt besteht aus verketteten Streifen, die sich beim Wenden krümmen.
+   Jeder Streifen trägt seinen Ausschnitt als Hintergrundbild — kein Beschnitt,
+   denn ein beschneidender Rahmen würde die räumliche Ebene flachrechnen und die
+   Rückseite als Spiegelbild der Vorderseite zeigen. */
+/* Ab der Kante sehen wir das Blatt von hinten. Das Bild liegt auf einer eigenen
+   Ebene im Blatt und wird dort gespiegelt — dadurch steht der Text richtig herum.
+   Ohne Rückseiten-Erkennung des Browsers, dadurch in Safari und Chrome gleich. */
+.blatt-um{box-shadow:0 18px 44px -26px rgba(0,0,0,.6);}
+.blatt-um .blattbild{
+  position:absolute;inset:0;background-repeat:no-repeat;
+  background-size:100% 100%;
+}
+.blatt-um .blattbild.gedreht{transform:scaleX(-1);}
+
+.blatt-um .flaeche{
+  position:absolute;inset:0;backface-visibility:hidden;background:#fff;overflow:hidden;
+  box-shadow:0 18px 40px -28px rgba(0,0,0,.55);
+}
+.blatt-um .hinten{transform:rotateY(180deg);}
+.blatt-um .flaeche img{width:100%;height:100%;object-fit:contain;display:block;}
+.buch-fuss{
+  position:absolute;left:0;right:0;bottom:0;height:66px;z-index:6;
+  display:flex;align-items:center;justify-content:center;gap:26px;
+  font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);
+}
+.buch-pfeil{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:7;
+  width:52px;height:52px;border:1px solid var(--linie);border-radius:50%;
+  background:rgba(0,0,0,.35);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;opacity:0;
+  transition:opacity .7s ease .3s, border-color .3s ease, background .3s ease;
+}
+.buch.an .buch-pfeil{opacity:1;}
+.buch-pfeil:hover{border-color:var(--gold);background:rgba(0,0,0,.6);}
+.buch-pfeil::before{
+  content:'';width:11px;height:11px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);
+}
+.buch-pfeil.vor{right:26px;}
+.buch-pfeil.vor::before{transform:rotate(45deg);margin-left:-4px;}
+.buch-pfeil.zurueck{left:26px;}
+.buch-pfeil.zurueck::before{transform:rotate(-135deg);margin-right:-4px;}
+.buch-zaehler{font-variant-numeric:tabular-nums;}
+
+/* ═══ Kleines Fenster: in welcher Form wird das Dokument mitgenommen ═══ */
+.holen{
+  position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+  background:rgba(4,5,7,.72);opacity:0;visibility:hidden;
+  transition:opacity .28s ease, visibility 0s .28s;
+}
+.holen.an{opacity:1;visibility:visible;transition:opacity .28s ease, visibility 0s;}
+.holen-feld{
+  width:min(430px,calc(100vw - 44px));padding:30px 30px 22px;
+  background:#111421;border:1px solid var(--linie);border-radius:4px;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.9);
+  transform:translateY(10px);transition:transform .32s cubic-bezier(.22,.61,.36,1);
+}
+.holen.an .holen-feld{transform:translateY(0);}
+.holen-kopf{
+  font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--sand);
+}
+.holen-name{
+  font-family:var(--serif);font-size:23px;line-height:1.25;color:#fff;margin:8px 0 24px;
+}
+.holen-wahl{
+  display:block;text-decoration:none;padding:15px 17px;margin-bottom:11px;
+  border:1px solid var(--linie);border-radius:3px;
+  transition:border-color .25s ease, background .25s ease;
+}
+.holen-wahl:hover{border-color:var(--gold);background:rgba(194,164,104,.07);}
+.holen-wahl-titel{
+  display:block;font-family:var(--sans);font-size:14.5px;letter-spacing:.02em;color:#fff;
+}
+.holen-wahl-zeile{
+  display:block;font-size:12.5px;line-height:1.5;color:var(--leise);margin-top:4px;
+}
+.holen-abbruch{
+  display:block;width:100%;margin-top:6px;padding:11px 0;
+  background:none;border:none;cursor:pointer;
+  font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--leise);transition:color .25s ease;
+}
+.holen-abbruch:hover{color:var(--gold);}
+@media (max-width:640px){
+  .holen-feld{padding:24px 22px 18px;}
+  .holen-name{font-size:20px;margin-bottom:20px;}
+}
+@media (max-width:900px), (hover:none){
+  .buch-kopf .knopf{font-size:10px;padding:8px 12px;}
+  .buch-titel{display:none;}
+  .buch-pfeil{width:42px;height:42px;}
+  .buch-pfeil.vor{right:8px;} .buch-pfeil.zurueck{left:8px;}
+}
+
+/* Texte schweben von unten ein */
+.auf{opacity:0;transform:translateY(30px);}
+.auf.da{opacity:1;transform:none;
+  transition:opacity 1.1s cubic-bezier(.22,.61,.36,1), transform 1.1s cubic-bezier(.22,.61,.36,1);}
+@media (prefers-reduced-motion:reduce){
+  .auf{opacity:1;transform:none;}
+}
+
+@media (max-width:900px), (hover:none){
+  html{scroll-snap-type:none;}
+  .raste{display:none;}
+  .fahrt{height:auto !important;}
+  .buehne{display:none;}
+  .liste{display:block;position:relative;z-index:2;padding:10px 0;}
+  .liste .eintrag{display:block;text-decoration:none;padding:34px 0;border-top:1px solid var(--linie);}
+  .liste .eintrag:first-child{border-top:none;}
+  .liste .bild{width:100%;max-width:280px;background:#fff;box-shadow:0 22px 44px -22px rgba(0,0,0,.8);}
+  .liste .bild.quer{max-width:440px;}
+  .liste .eintrag-name{font-family:var(--serif);font-weight:600;font-size:24px;margin-top:22px;letter-spacing:.02em;}
+  .liste .eintrag-art{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:8px;}
+  .liste .eintrag-pfeil{font-size:13px;color:var(--gold);letter-spacing:.06em;display:inline-block;margin-top:14px;}
+  header{min-height:auto;padding:80px 0 56px;}
+  header img.logo{width:180px;margin-bottom:32px;}
+  .blatt{padding:0 24px;}
+  section.text{padding:58px 0;}
+}
+</style>
+</head>
+<body>
+
+
+<div class="buch" id="buch" aria-hidden="true">
+  <div class="buch-grund" id="buchGrund"></div>
+  <div class="buch-kopf">
+    <button class="knopf" id="buchLaden" type="button">Dokument herunterladen</button>
+    <div class="buch-titel" id="buchTitel"></div>
+    <button class="knopf" id="buchZu" type="button">Ansicht schliessen</button>
+  </div>
+  <div class="buch-buehne" id="buchBuehne">
+    <div class="buch-koerper" id="buchKoerper"></div>
+  </div>
+  <div class="buch-pfeil zurueck" id="buchZurueck" title="Vorheriges Dokument"></div>
+  <div class="buch-pfeil vor" id="buchVor" title="Nächstes Dokument"></div>
+  <div class="buch-fuss">
+    <span class="buch-zaehler" id="buchZaehler"></span>
+    <span>Scrollen oder klicken zum Blättern</span>
+  </div>
+  <div class="holen" id="holen" aria-hidden="true">
+    <div class="holen-feld" role="dialog" aria-modal="true" aria-labelledby="holenTitel">
+      <div class="holen-kopf" id="holenTitel">Dokument herunterladen</div>
+      <div class="holen-name" id="holenName"></div>
+      <a class="holen-wahl" id="holenDocs" href="#" target="_blank" rel="noopener">
+        <span class="holen-wahl-titel">Als Google&nbsp;Docs öffnen</span>
+        <span class="holen-wahl-zeile">Alle Verweise bleiben anklickbar.</span>
+      </a>
+      <a class="holen-wahl" id="holenPdf" href="#" download>
+        <span class="holen-wahl-titel">Als PDF laden</span>
+        <span class="holen-wahl-zeile">In der PDF sind die Verweise nicht mehr anklickbar.</span>
+      </a>
+      <button class="holen-abbruch" id="holenAbbruch" type="button">Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<div class="raum" id="raum"></div>
+<div class="schleier" id="schleier"></div>
+<div class="unten-raum" id="untenRaum"></div>
+<div class="unten-schleier" id="untenSchleier"></div>
+
+<div class="blatt">
+  <header>
+    <img class="logo" src="assets/br-logo-gold.png" alt="Grand Beau-Rivage Interlaken">
+    <h1>Grand Beau-Rivage Interlaken</h1>
+    <p class="untertitel">Neubau der Website: die Unterlagen im Überblick</p>
+    <div class="zierlinie"></div>
+    <p class="intro">Wir haben uns die Website Ihres Hauses gründlich angesehen und daraus ein vollständiges Konzept für einen Neubau erarbeitet. Sieben Unterlagen liegen vor Ihnen: eine Zusammenfassung, zwei Kurzfassungen, eine Präsentation und drei vollständige Dokumente. Scrollen Sie weiter, dann ziehen sie an Ihnen vorbei.</p>
+    <div class="hinweis">Scrollen</div>
+  </header>
+</div>
+
+<div class="fahrt" id="fahrt">
+  <div class="buehne" id="buehne">
+    <div class="tafel" id="tafel">
+      <img class="tafel-emblem" src="assets/br-logo-gold.png" alt="">
+      <div class="warten">Scrollen Sie</div>
+      <div class="titel" id="tafelTitel"></div>
+      <ul class="inhalt" id="tafelInhalt"></ul>
+      <div class="art" id="tafelArt"></div>
+    </div>
+    <div class="surf-hinweis">Scrollen</div>
+    <img class="emblem" src="assets/br-logo-gold.png" alt="" aria-hidden="true">
+    <div class="szene" id="szene">
+      <div class="spur" id="spur"></div>
+    </div>
+  </div>
+
+  <div class="blatt">
+    <div class="liste" id="liste"></div>
+  </div>
+</div>
+
+<div class="blatt">
+  <section class="text">
+    <h2 class="abschnitt">Was in diesen Unterlagen steckt</h2>
+    <div class="zahlen">
+      <div class="zahl">
+        <span class="zahl-wert">93</span>
+        <span class="zahl-zeile">Adressen in zwei Sprachen, einzeln geöffnet</span>
+      </div>
+      <div class="zahl">
+        <span class="zahl-wert">48</span>
+        <span class="zahl-zeile">Fundstellen, jede mit der Adresse zum Nachprüfen</span>
+      </div>
+      <div class="zahl">
+        <span class="zahl-wert">4</span>
+        <span class="zahl-zeile">Ursachen, auf die sich diese Fundstellen zurückführen</span>
+      </div>
+      <div class="zahl">
+        <span class="zahl-wert">1</span>
+        <span class="zahl-zeile">vollständige Analyse des aktuellen Zustands</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="text">
+    <h2 class="abschnitt">Zwei Punkte vorweg</h2>
+    <div class="punkte">
+      <div class="punkt">
+        <div class="punkt-titel">Ihre buchenden Systeme bleiben unangetastet.</div>
+        <p>SimpleBooking, e-guma und aleno werden weder ersetzt noch umgezogen. Die neue Seite führt auf sie zu.</p>
+      </div>
+      <div class="punkt">
+        <div class="punkt-titel">Ein Preis steht in keinem der Dokumente.</div>
+        <p>Er hängt davon ab, wie viel angepasst und wie viel neu gebaut wird. Sobald der Umfang geklärt ist, nennen wir die Zahl mit ihrer Herleitung.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="text">
+    <h2 class="abschnitt">Der nächste Schritt</h2>
+    <p class="flatt mitte">Ein Gespräch mit Ihrem Team. In den Dokumenten stehen Fragen, die nur Ihr Haus beantworten kann. Mit den Antworten steht der Umfang fest, und mit dem Umfang der Preis.</p>
+    <div class="kontakt">
+      <a class="kontakt-weg" href="mailto:robertreff0@gmail.com">
+        <span class="kontakt-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2.2-.5 6.8 5.4L18.8 6H5.2ZM19 7.6l-6.4 5.1a1 1 0 0 1-1.2 0L5 7.6v9.9c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V7.6Z"/></svg>
+        </span>
+        <span class="kontakt-text">
+          <span class="kontakt-zeig">E-Mail</span>
+          <span class="kontakt-art">E-Mail</span>
+          <span class="kontakt-wert">robertreff0@gmail.com</span>
+        </span>
+      </a>
+      <a class="kontakt-weg" href="tel:+491737230530">
+        <span class="kontakt-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6.6 3h2.5c.5 0 .9.3 1 .8l1 3.6c.1.4 0 .8-.3 1L9.2 9.8a13 13 0 0 0 5 5l1.4-1.6c.3-.3.7-.4 1-.3l3.6 1c.5.1.8.5.8 1V17c0 2.2-1.8 4-4 4A15.9 15.9 0 0 1 3 7c0-2.2 1.8-4 4-4Zm.4 2c-1.1 0-2 .9-2 2a13.9 13.9 0 0 0 12 12c1.1 0 2-.9 2-2v-1.3l-2.6-.7-1.6 1.8c-.3.3-.7.4-1.1.3a15 15 0 0 1-7.1-7.1c-.2-.4 0-.8.3-1.1l1.8-1.6-.7-2.6H7Z"/></svg>
+        </span>
+        <span class="kontakt-text">
+          <span class="kontakt-zeig">Telefon</span>
+          <span class="kontakt-art">Telefon</span>
+          <span class="kontakt-wert">+49 173 723 0530</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="text" id="fragen">
+    <h2 class="abschnitt">FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Wem gehören Quellcode, Datenbank, Inhalte und die technische Infrastruktur?</summary>
+        <p class="antwort">Ihrem Haus. Der Server steht in der Schweiz, und der Vertrag läuft auf Sie. Dasselbe gilt für die Domain, für die Messung der Besucherzahlen und für jeden Zugang, der in diesem Projekt entsteht. Wir arbeiten mit Rechten, die Sie uns geben und jederzeit wieder entziehen können. Ihre Originaldateien bleiben unverändert im System und lassen sich jederzeit herunterladen.</p>
+      </details>
+      <details>
+        <summary>Können wir die Website später vollständig an einen anderen Dienstleister übergeben?</summary>
+        <p class="antwort">Ja. Zur Übergabe bekommen Sie den vollständigen Bestand: alle Dateien, alle Zugänge, die Inhalte in einer lesbaren Form und eine Beschreibung, wie das Ganze aufgebaut ist. Ein anderer Dienstleister kann damit weiterarbeiten, ohne bei null anzufangen.</p>
+      </details>
+      <details>
+        <summary>Wie laufen Sicherungen, Sicherheit und Fehlerbehebung nach dem Start?</summary>
+        <p class="antwort">Die Verbindung ist verschlüsselt. Von Auftritt und Inhalten wird täglich eine Sicherung erstellt und dreissig Tage aufbewahrt, sodass ein versehentlich gelöschter Text zurückgeholt werden kann. Das Pflegewerkzeug steht nicht offen im Netz, sondern getrennt vom Auftritt. Fällt das Pflegewerkzeug aus, bleibt Ihre Website erreichbar; sie lässt sich in dieser Zeit nur nicht ändern. In den zwei Wochen nach der Umschaltung sehen wir Suchbegriffe und Fehlerseiten täglich durch und korrigieren, ohne dass Sie es melden müssen. Erst danach gilt der Auftritt als übergeben.</p>
+      </details>
+      <details>
+        <summary>Welche Leistungen sind ausdrücklich nicht enthalten?</summary>
+        <p class="antwort">Ein neues Buchungssystem — SimpleBooking bleibt, wir fassen es nicht an. Änderungen am Verhalten von SimpleBooking, e-guma und aleno. Kassen-, Warenwirtschafts- und Verwaltungssysteme. Übersetzungen als Leistung: die Struktur ja, den Fachtext nein. Laufende Werbung und Rankingbetreuung. Rechtsberatung für Impressum, Datenschutz und Geschäftsbedingungen. Hosting- und Lizenzkosten Dritter. Und die inhaltliche Richtigkeit Ihrer Angaben: Wir zeigen Widersprüche auf und fragen nach, welche Angabe gilt, entscheidet Ihr Haus.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <img class="marke" src="assets/logo-tasty.png" alt="Tasty Studios">
+    <div class="name">Tasty Studios</div>
+    <div class="kanaele">
+      <a href="https://www.linkedin.com/company/tasty-studios/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.4 8.4h4.2V24H.4V8.4zm7.5 0h4v2.1h.06c.56-1.05 1.93-2.16 3.97-2.16 4.25 0 5.03 2.8 5.03 6.43V24h-4.2v-7.36c0-1.76-.03-4.02-2.45-4.02-2.45 0-2.83 1.92-2.83 3.9V24H7.9V8.4z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/tasty_studios2026/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFD521"/><stop offset="28%" stop-color="#F50000"/><stop offset="65%" stop-color="#B900B4"/><stop offset="100%" stop-color="#5B6DEF"/></linearGradient></defs><path fill="url(#ig)" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+      </a>
+      <a href="https://wa.me/491737230530" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 0C5.5 0 .2 5.3.2 11.84c0 2.09.55 4.13 1.6 5.93L0 24l6.37-1.67a11.8 11.8 0 0 0 5.68 1.45h.01c6.54 0 11.85-5.3 11.85-11.84C23.9 5.3 18.6 0 12.05 0zm0 21.6h-.01c-1.77 0-3.5-.48-5.02-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.83 9.83 0 0 1-1.51-5.24c0-5.44 4.43-9.86 9.87-9.86 2.64 0 5.11 1.03 6.98 2.9a9.8 9.8 0 0 1 2.89 6.97c0 5.44-4.43 9.85-9.87 9.85z"/></svg>
+      </a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var DOKUMENTE = [
+    {name:'Executive Summary', art:'Zusammenfassung · zehn Seiten', slug:'summary', datei:'Executive Summary', seiten:10, einzeln:false, punkte:["Worum es geht, auf zehn Seiten", "Was sich in jedem der sieben Bereiche ändert", "Der Weg: Gespräch, zwei Bauphasen, Ihr Aufwand"], bild:'assets/deckblatt-summary.webp', quer:false,
+     url:'https://docs.google.com/document/d/1BKaPMTqLAnL4I0AGUe9R0MYEnS5Cc9CnL7jMQGX2Eo8/edit?usp=sharing'},
+    {name:'Design Konzept', art:'Kurzfassung · vierzehn Seiten', slug:'konzept-kurz', datei:'Webdesign Konzept Kurz', seiten:14, einzeln:false, punkte:["Die neue Seite, Bereich für Bereich", "Wie Gäste zu Zimmer, Tisch und Spa finden", "Was wir bewusst nicht versprechen"], bild:'assets/deckblatt-konzept-kurz.webp', quer:false,
+     url:'https://docs.google.com/document/d/1JV6rG_nNoX973m4uQRYH7374zL3WmD42JdYipEh8VHc/edit?usp=sharing'},
+    {name:'Potenzialanalyse', art:'Kurzfassung · dreizehn Seiten', slug:'analyse-kurz', datei:'Potenzialanalyse Kurz', seiten:13, einzeln:false, punkte:["Die wichtigsten Funde auf Ihrer heutigen Seite", "48 Fundstellen, zurückgeführt auf vier Ursachen", "Die Schlüsse für den Neubau"], bild:'assets/deckblatt-analyse-kurz.webp', quer:false,
+     url:'https://docs.google.com/document/d/10LR6IXOZhCG04ON1Rpr2kHoPqw6O5Qsb-oYUb0KjOX8/edit?usp=sharing'},
+    {name:'Gestaltungskonzept', art:'Präsentation · sechzehn Seiten', slug:'gestaltung', datei:'Präsentation Gestaltungskonzept', seiten:16, einzeln:true, punkte:["Farbwelt, Schriften und Raster", "Bildsprache und Bildformate", "Bewegung: was sich wie lange bewegt"], bild:'assets/deckblatt-gestaltung.webp', quer:true,
+     url:'assets/pdf/Grand%20Beau%20Rivage%20x%20Tasty%20Studios%20-%20Pr%C3%A4sentation%20Gestaltungskonzept.pdf'},
+    {name:'Website Potenzialanalyse', art:'Vollständig · fünfzig Seiten', slug:'analyse-lang', datei:'Potenzialanalyse Lang', seiten:50, einzeln:false, punkte:["Jede Beobachtung einzeln, mit Adresse zum Nachprüfen", "Alle sieben Bereiche Ihres Hauses", "93 Adressen in zwei Sprachen geprüft"], bild:'assets/deckblatt-analysis.webp', quer:false,
+     url:'https://docs.google.com/document/d/1mgENY9bIgjFKlTlNZa_P3crvksmG9MfLQIx8eK9wMAM/edit?usp=sharing'},
+    {name:'Website Design Concept', art:'Vollständig · dreiundfünfzig Seiten', slug:'konzept-lang', datei:'Webdesign Konzept Lang', seiten:53, einzeln:false, punkte:["Das vollständige Konzept für jeden Bereich", "Zimmer, Gastronomie, Spa, Anlässe, Angebote, Karriere", "Die Startseite als Verdichtung am Ende"], bild:'assets/deckblatt-konzept.webp', quer:false,
+     url:'https://docs.google.com/document/d/1yCLpWkD80OYv39b2j2sIkE3NsGbWIW43TDVdQV2HYWs/edit?usp=sharing'},
+    {name:'Website Angebot', art:'Vollständig · siebenundzwanzig Seiten', slug:'angebot', datei:'Angebot für Website', seiten:27, einzeln:false, punkte:["Was wir liefern, in zwei Phasen", "Fristen, Abnahme und Änderungen", "Was beim Wechsel gesichert bleibt"], bild:'assets/deckblatt-angebot.webp', quer:false,
+     url:'https://docs.google.com/document/d/11FVqHzjgJzc_8XthRWRfOkcghPxZpL6opIqNAVdSoJ4/edit?usp=sharing'}
+  ];
+
+  /* Aufbau nach der Vorlage, Grössen an Roberts Vorgabe angepasst */
+  var GROSS = 1.18;             /* Kartengrösse gegenüber der Vorlage */
+  var DREH = -34;              /* rotateY — weiter zum Betrachter gekippt */
+  var PERSPEKTIVE = 2000;
+  var PRO_DOK = 700;           /* Scrollweg je Dokument */
+  var VERSATZ_X = 0.05, VERSATZ_Y = -0.42;  /* Bildausschnitt: linke Spalte bleibt frei */
+  var mass = 1;                /* wird aus der Fenstergrösse gerechnet */
+  var STEP_X, STEP_Y, STEP_Z, HOCH, QUER, AUF_X, AUF_Y, AUF_Z, WEG_Y;
+
+  function grundmasse(){
+    var b = Math.min(window.innerWidth/1440, window.innerHeight/900);
+    mass = Math.max(0.62, Math.min(1.25, b)) * GROSS;
+    STEP_X = 240*mass; STEP_Y = -84*mass; STEP_Z = -288*mass;
+    HOCH = {b:300*mass, h:424*mass};
+    QUER = {b:480*mass, h:270*mass};
+    AUF_X = 120*mass;          /* Auftritt: ganz leicht nach links */
+    AUF_Y = 70*mass;           /* und ganz leicht nach oben */
+    AUF_Z = 150*mass;          /* dabei ein Stück nach vorn */
+    WEG_Y = 900*mass;          /* wie weit die davorliegenden nach unten austreten */
+  }
+  grundmasse();
+
+  var raum   = document.getElementById('raum');
+  var heroKopf = document.querySelector('header');
+  var schleier = document.getElementById('schleier');
+  var untenRaum = document.getElementById('untenRaum');
+  var untenSchleier = document.getElementById('untenSchleier');
+  var buehne = document.getElementById('buehne');
+  var szene  = document.getElementById('szene');
+  var spur   = document.getElementById('spur');
+  var fahrt  = document.getElementById('fahrt');
+  var liste  = document.getElementById('liste');
+  var tafel  = document.getElementById('tafel');
+  var tTitel = document.getElementById('tafelTitel');
+  var tArt   = document.getElementById('tafelArt');
+  var tInhalt = document.getElementById('tafelInhalt');
+  var N = DOKUMENTE.length;
+  var karten = [];
+
+  szene.style.perspective = PERSPEKTIVE + 'px';
+  szene.style.perspectiveOrigin = '10% 10%';   /* wie in der Vorlage */
+
+  DOKUMENTE.forEach(function(d, i){
+    /* Für Reihe und Liste bleibt das kleine Deckblatt (820 px). Vorher stand hier
+       die volle Dokumentseite mit 1400×1977 — vierzehnmal im Speicher, entschlüsselt
+       gut 10 MB je Stück, für eine Darstellung von wenigen hundert Pixeln. */
+    var a = document.createElement('a');
+    a.className = 'karte';
+    a.href = d.url; a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', function(e){ if(d.slug){ e.preventDefault(); buchOeffnen(i, a); } });
+    a.innerHTML = '<span class="nummer">' + String(i+1).padStart(2,'0') + ' / ' + N + '</span>' +
+                  '<img src="' + d.bild + '" alt="Deckblatt: ' + d.name + '" decoding="async">' +
+                  '<span class="ruecken"><img src="assets/br-logo-gold.png" alt=""></span>';
+    spur.appendChild(a);
+    karten.push({el:a, dok:d, i:i});
+
+    var e = document.createElement('a');
+    e.className = 'eintrag';
+    e.href = d.url; e.target = '_blank'; e.rel = 'noopener';
+    e.addEventListener('click', function(ev){ if(d.slug){ ev.preventDefault(); buchOeffnen(i, e); } });
+    e.innerHTML = '<img class="bild' + (d.quer ? ' quer' : '') + '" src="' + d.bild + '" alt="Deckblatt: ' + d.name + '" loading="lazy" decoding="async">' +
+                  '<div class="eintrag-name">' + d.name + '</div>' +
+                  '<div class="eintrag-art">' + d.art + '</div>' +
+                  '<span class="eintrag-pfeil">Öffnen &rarr;</span>';
+    liste.appendChild(e);
+  });
+
+
+  /* Die Deckblätter der Buchansicht still im Hintergrund holen, sobald die Seite
+     steht. Sie sind grösser als die kleinen Bilder der Reihe und würden sonst
+     erst beim ersten Klick geladen — dann fliegt die Mappe los, bevor ihr
+     Deckblatt da ist. Zwei gleichzeitig, damit nichts anderes ausgebremst wird. */
+  function bDeckblaetterVorladen(){
+    var offen = 0, n = 0;
+    var liste = DOKUMENTE.filter(function(d){ return d.slug; });
+    (function weiter(){
+      while(offen < 2 && n < liste.length){
+        var d = liste[n++]; offen++;
+        var im = new Image();
+        im.onload = im.onerror = function(){ offen--; weiter(); };
+        im.src = 'assets/seiten/' + d.slug + '/001.webp';
+      }
+    })();
+  }
+  if(window.requestIdleCallback) requestIdleCallback(bDeckblaetterVorladen, {timeout:2500});
+  else setTimeout(bDeckblaetterVorladen, 1200);
+
+  /* ═══════════ Buchansicht ═══════════
+     Ein Dokument wird als gebundenes Buch gezeigt: Seite 1 und das
+     Inhaltsverzeichnis stehen einzeln rechts, danach immer zwei Seiten
+     nebeneinander. Geblättert wird mit einer echten Blattdrehung.
+     Die Links aus dem Dokument liegen als Flächen über der Seite. */
+  var buch      = document.getElementById('buch');
+  var buchKoerper = document.getElementById('buchKoerper');
+  var buchTitel = document.getElementById('buchTitel');
+  var buchZaehler = document.getElementById('buchZaehler');
+  var holen     = document.getElementById('holen');
+  var holenName = document.getElementById('holenName');
+  var holenDocs = document.getElementById('holenDocs');
+  var holenPdf  = document.getElementById('holenPdf');
+  var buchLaden = document.getElementById('buchLaden');
+  var bDok = -1, bBlatt = 0, bLinks = null, bMasse = {b:0,h:0}, bDreht = false, bScrollMerk = 0;
+  var bLinkKarten = {};      /* Kennung → Linkliste je Seite */
+  var bGeladen = {};         /* welche Dokumente schon vorgeladen sind */
+
+  function bSlug(){ return DOKUMENTE[bDok].slug; }
+  function bAnzahl(){ return DOKUMENTE[bDok].seiten; }
+  function bEinzeln(){ return DOKUMENTE[bDok].einzeln; }
+  function bSchmal(){ return window.innerWidth < 900; }
+  function bEinseitig(){ return bEinzeln() || bSchmal(); }
+
+  /* Welche Dokumentseiten liegen auf Blatt n? [links, rechts], 0 = leer */
+  function bPaar(n){
+    /* vor dem Deckblatt liegt nichts — sonst würden beim Vorladen der Nachbarn
+       Seiten mit negativer Nummer angefragt, die es nicht gibt */
+    if(n < 0) return [0, 0];
+    if(bEinseitig()) return [0, n + 1 <= bAnzahl() ? n + 1 : 0];
+    if(n === 0) return [0, 1];
+    if(n === 1) return [0, 2];
+    var l = 2*n - 1, r = 2*n;
+    return [l <= bAnzahl() ? l : 0, r <= bAnzahl() ? r : 0];
+  }
+  function bBlaetterZahl(){
+    if(bEinseitig()) return bAnzahl();
+    return bAnzahl() <= 2 ? bAnzahl() : 2 + Math.ceil((bAnzahl()-2)/2);
+  }
+
+  function bPfad(nr){
+    return 'assets/seiten/' + bSlug() + '/' + String(nr).padStart(3,'0') + '.webp';
+  }
+
+  function bRuecken(){
+    var r = document.createElement('div');
+    r.className = 'deckel-ruecken';
+    var im = document.createElement('img');
+    im.src = 'assets/br-logo-gold.png'; im.alt = '';
+    r.appendChild(im);
+    return r;
+  }
+
+  function bSeite(seite, nr){
+    var d = document.createElement('div');
+    d.className = 'seite ' + seite + (nr ? '' : ' leer');
+    d.dataset.nr = nr;   /* damit eine bereits gemalte Seite wiedererkannt wird */
+    d.style.width = bMasse.b + 'px';
+    d.style.height = bMasse.h + 'px';
+    if(nr){
+      var img = document.createElement('img');
+      /* 'sync': das Bild wird im selben Takt gemalt wie das Element — 'async'
+         erlaubt dem Browser, erst eine leere Fläche zu zeigen und das Bild
+         einen Takt später einzutragen. Das war das Flackern bei jedem Aufbau. */
+      img.src = bPfad(nr); img.alt = 'Seite ' + nr; img.decoding = 'sync';
+      d.appendChild(img);
+      bVerweise(d, nr);
+    }
+    return d;
+  }
+
+  /* Die Links des Dokuments als klickbare Flächen über die Seite legen */
+  function bVerweise(behaelter, nr){
+    if(!bLinks || !bLinks[nr-1]) return;
+    bLinks[nr-1].forEach(function(v){
+      var a = document.createElement('a');
+      a.className = 'verweis';
+      a.href = v.u; a.target = '_blank'; a.rel = 'noopener';
+      a.style.left = v.x + '%'; a.style.top = v.y + '%';
+      a.style.width = v.b + '%'; a.style.height = v.h + '%';
+      a.title = v.u;
+      a.addEventListener('click', function(e){ e.stopPropagation(); });
+      behaelter.appendChild(a);
+    });
+  }
+
+  function bMessen(){
+    var buehne = document.getElementById('buchBuehne').getBoundingClientRect();
+    var quer = bEinzeln();
+    var verh = quer ? (1688/3000) : (1.414);
+    var einseitig = bEinseitig();          /* Höhe / Breite je Seite */
+    var maxH = buehne.height - 30;
+    var maxB = (buehne.width - 60) / 2;
+    var maxB2 = einseitig ? (buehne.width - 40) : maxB;
+    var b = Math.min(maxB2, maxH / verh);
+    bMasse = {b: Math.round(b), h: Math.round(b*verh)};
+  }
+
+  function bZeichnen(){
+    buchKoerper.innerHTML = '';
+    var paar = bPaar(bBlatt);
+    buchKoerper.style.width  = (bEinseitig() ? bMasse.b : bMasse.b*2) + 'px';
+    buchKoerper.style.height = bMasse.h + 'px';
+    buchKoerper.classList.toggle('oben-gebunden', bEinseitig());
+    /* Beim Deckblatt ist die Mappe zu — links gibt es keine Seite */
+    buchKoerper.classList.toggle('zu', !bEinseitig() && bBlatt === 0);
+    if(!bEinseitig() && bBlatt > 0) buchKoerper.appendChild(bSeite('links', paar[0]));
+    var rSeite = bSeite('rechts', paar[1]);
+    if(!bEinseitig() && bBlatt === 0) rSeite.appendChild(bRuecken());
+    buchKoerper.appendChild(rSeite);
+    bBeschriftung();
+  }
+
+  /* Ein Blatt umschlagen. Der Zielzustand liegt vorher fertig darunter,
+     damit beim Drehen die Seite darunter zum Vorschein kommt — wie im echten Buch.
+     Das Blatt trägt vorn die Seite, die weggeht, und hinten die, die ankommt. */
+  /* Ein Blatt umschlagen — als gebogenes Papier.
+     Das Blatt ist in Streifen zerlegt, die ineinander hängen. Jeder Streifen dreht
+     sich beim Wenden ein Stück weiter als der davor, dadurch wölbt sich die Seite
+     und legt sich am Ende wieder flach. Der Zielzustand liegt fertig darunter. */
+  function bBeschriftung(){
+    var paar = bPaar(bBlatt);
+    var von = paar[0] || paar[1], bis = paar[1] || paar[0];
+    buchZaehler.textContent = (bEinseitig() ? 'Seite ' + bis : 'Seite ' + von + (paar[0] && paar[1] ? '–' + bis : '')) +
+                              ' von ' + bAnzahl();
+    /* Nachbarseiten vorladen */
+    bDecode(bPaar(bBlatt+1).concat(bPaar(bBlatt-1)));
+  }
+
+  /* ── Ein Blatt umschlagen ──────────────────────────────────────────────
+     Ein einziges Blatt, eine einzige Fläche. Es dreht sich um den Bund.
+     Genau in der Kante — halbe Zeit, exakt 90 Grad, das Blatt steht hochkant
+     und ist unsichtbar — wird der Inhalt auf die ankommende Seite umgesetzt
+     und gespiegelt aufgetragen. Ab da sieht man das Blatt von hinten, und der
+     Text steht richtig herum. Ohne Rückseiten-Erkennung des Browsers, dadurch
+     in Safari und Chrome gleich. */
+  var DAUER = 1400;
+
+  /* Die Bindung zusätzlich in den Grund des Blattes malen. Als eigene Ebene kann
+     sie beim Umschlag des Deckblatts für ein, zwei Bilder hinter die Seite
+     darunter rutschen — an ihrer Stelle blitzt dann Weiss auf. Im Grund gehört
+     sie zum Blatt und macht jede Bewegung mit. Nur für ungespiegelte Blätter,
+     sonst läge sie auf der falschen Seite. */
+  function bBindungInGrund(sheet){
+    var g = sheet.querySelector('.blattbild');
+    if(!g || g.classList.contains('gedreht')) return;
+    g.style.backgroundImage =
+      'linear-gradient(90deg,#171a2c 0%,#252a45 42%,#1b1f33 100%), ' + g.style.backgroundImage;
+    g.style.backgroundSize = '7.5% 100%, 100% 100%';
+  }
+
+  function bBlattInhalt(sheet, nr, gedreht){
+    var bild = sheet.querySelector('.blattbild');
+    if(!bild){
+      bild = document.createElement('div');
+      bild.className = 'blattbild';
+      sheet.appendChild(bild);
+    }
+    bild.classList.toggle('gedreht', !!gedreht);
+    /* ein neuer Inhalt bringt seinen eigenen Grund mit — eine zuvor gesetzte
+       Bindung im Grund darf ihn nicht weiter auf Streifenbreite zwingen */
+    bild.style.backgroundSize = '';
+    if(!nr){
+      bild.style.backgroundImage = 'none';
+      bild.style.backgroundColor = '#f7f4ee';
+      return;
+    }
+    /* Papier auch unter den Blattflächen: lädt ein Bild spät, wendet sich
+       ein Papierblatt — nie eine leere Fläche */
+    bild.style.backgroundColor = '#f7f4ee';
+    bild.style.backgroundImage = 'url(' + bPfad(nr) + ')';
+  }
+
+  var bWartet = 0, bSchliesst = false, bFliegt = false, bGen = 0, bAktiv = false;
+  function bNoch(g){ return g === bGen; }
+  /* Zwei gemalte Bilder abwarten — mit Notausgang. Malt der Browser gerade
+     nicht (Tab im Hintergrund, gestautes Zeichnen), kämen die Bilder nie und
+     alles, was auf sie wartet, stünde für immer still: genau so blieb die
+     Ansicht früher komplett hängen. */
+  function bZweiBilder(fn){
+    var lief = false;
+    var einmal = function(){ if(lief) return; lief = true; fn(); };
+    requestAnimationFrame(function(){ requestAnimationFrame(einmal); });
+    setTimeout(einmal, 350);
+  }
+  /* Das Ende einer Blatt-Animation sicher abpassen: nur das Blatt selbst zählt —
+     der Wurfschatten ist ein Kind des Blattes, und sein Animationsende steigt
+     im Baum nach oben. Ungefiltert galt der Schatten als fertige Drehung. */
+  function bAnimEnde(el, fn){
+    el.addEventListener('animationend', function h(e){
+      if(e.target !== el) return;
+      el.removeEventListener('animationend', h);
+      fn();
+    });
+  }
+  /* Not-Aufräumung: greift erst, wenn alle sichtbaren Seitenbilder der
+     Buchansicht wirklich geladen sind — und nach spätestens vier Sekunden
+     trotzdem, damit ein totes Bild nichts für immer festhält. Blindes Räumen
+     nach fester Frist zeigte bei langsamer Leitung leere Seiten. */
+  function bUmblaettern(richtung){
+    if(bFliegt || bSchliesst) return false;
+    if(bDreht){ bWartet = richtung; return false; }
+    var neu = bBlatt + richtung;
+    if(neu < 0 || neu >= bBlaetterZahl()){ buchZurueckLegen(); return false; }
+    var alt = bPaar(bBlatt), zu = bPaar(neu);
+    var g = bGen;
+    bDreht = true;
+
+    /* Ein noch liegendes Blatt der vorigen Drehung hat ausgedient — die Seite
+       darunter zeigt denselben Inhalt (oder ruhiges Papier) */
+    var reste = buchKoerper.querySelectorAll('.blatt-um');
+    for(var r0 = 0; r0 < reste.length; r0++) reste[r0].remove();
+
+    /* Untergrund: der Zustand, der beim Wenden zum Vorschein kommt.
+       Der alte bleibt darunter liegen, bis der neue gemalt ist. */
+    var altKinder = Array.prototype.slice.call(buchKoerper.children);
+    altKinder.forEach(function(el){ el.classList.add('veraltet'); });
+    buchKoerper.classList.toggle('oben-gebunden', bEinseitig());
+    buchKoerper.classList.toggle('zu', !bEinseitig() && (bBlatt === 0 || neu === 0));
+    if(!bEinseitig()){
+      /* Berührt der Umschlag das geschlossene Deckblatt, bleibt links leer */
+      if(bBlatt > 0 && neu > 0) buchKoerper.appendChild(bSeite('links',  richtung > 0 ? alt[0] : zu[0]));
+      buchKoerper.appendChild(bSeite('rechts', richtung > 0 ? zu[1]  : alt[1]));
+    } else {
+      /* Vorwärts liegt die Zielseite unter dem hochklappenden Blatt. Rückwärts
+         bleibt die ALTE Seite liegen — das ankommende Blatt bringt die Zielseite
+         mit und deckt sie erst mit der Landung zu. Vorher stand die Zielseite
+         schon im Klickmoment da: die Seite sprang um, statt zu blättern. */
+      buchKoerper.appendChild(bSeite('rechts', richtung > 0 ? zu[1] : alt[1]));
+    }
+
+    /* Was vor der Kante zu sehen ist, und was danach */
+    var vorNr, nachNr;
+    if(richtung > 0){ vorNr = alt[1]; nachNr = bEinseitig() ? 0 : zu[0]; }
+    else            { vorNr = alt[0]; nachNr = bEinseitig() ? 0 : zu[1]; }
+
+    var sheet = document.createElement('div');
+    sheet.className = 'blatt-um' + (bEinzeln() ? ' oben' : (bSchmal() ? ' schmal' : ''));
+    sheet.style.width  = bMasse.b + 'px';
+    sheet.style.height = bMasse.h + 'px';
+
+    /* ── Abschluss ── läuft genau einmal, ausgelöst vom Ende der Drehung selbst.
+       Vorher hing er an einer Uhr: unter Last endete die Drehung später als die
+       Uhr, der Unterbau wurde mitten im Flug umgebaut und das Blatt mitten in
+       der Luft entfernt — die Seite verschwand auf halbem Weg. */
+    var abschlossen = false;
+    function abschliessen(){
+      if(abschlossen || !bNoch(g)) return;
+      abschlossen = true;
+      bBlatt = neu;
+      var altSeiten = Array.prototype.slice.call(buchKoerper.querySelectorAll('.seite'));
+      var paarNeu = bPaar(bBlatt);
+      buchKoerper.classList.toggle('zu', !bEinseitig() && bBlatt === 0);
+
+      /* Die Seite, die während der Drehung schon darunter lag, zeigt meist genau
+         das, was jetzt stehen bleiben soll. Sie ist fertig gemalt — sie wird
+         behalten statt weggeworfen und identisch neu aufgebaut. Genau dieses
+         Neuaufbauen war der Ruckler am Ende jeder Drehung. */
+      var brauchen = [];
+      if(!bEinseitig() && bBlatt > 0) brauchen.push(['links', paarNeu[0], false]);
+      brauchen.push(['rechts', paarNeu[1], !bEinseitig() && bBlatt === 0]);
+      var behalten = [], frischeBilder = [];
+      brauchen.forEach(function(b){
+        var lage = b[0], nr = b[1], mitBindung = b[2], da = null;
+        for(var k = 0; k < altSeiten.length; k++){
+          var el = altSeiten[k];
+          if(behalten.indexOf(el) >= 0) continue;
+          if(el.classList.contains('veraltet')) continue;
+          if(el.classList.contains(lage) && el.dataset.nr === String(nr) &&
+             (!!el.querySelector('.deckel-ruecken')) === mitBindung){ da = el; break; }
+        }
+        if(da){ behalten.push(da); return; }
+        var neuEl = bSeite(lage, nr);
+        if(mitBindung) neuEl.appendChild(bRuecken());
+        if(sheet.parentNode === buchKoerper) buchKoerper.insertBefore(neuEl, sheet);
+        else buchKoerper.appendChild(neuEl);
+        var frisch = neuEl.querySelector('img');
+        if(frisch) frischeBilder.push(frisch);
+      });
+      /* Abgelöste Seiten gehen sofort — die frischen tragen Papiergrund und
+         decken vollständig. Ein liegen gebliebener Rückhalt liess seinen
+         blauen Rücken durch eine noch ladende Seite scheinen. */
+      for(var q = 0; q < altSeiten.length; q++){
+        if(behalten.indexOf(altSeiten[q]) < 0) altSeiten[q].remove();
+      }
+      bBeschriftung();
+      /* Das Blättern ist ab hier sofort wieder frei. Vorher blieb jede Drehung
+         gesperrt, bis auch das letzte Seitenbild aus dem Netz da war — genau
+         das machte das Blättern zäh. Das Aufräumen des liegenden Blattes läuft
+         davon getrennt und hält nichts mehr auf. */
+      bDreht = false;
+      if(bWartet){
+        var r2 = bWartet; bWartet = 0;
+        setTimeout(function(){ if(bNoch(g)) bUmblaettern(r2); }, 0);
+      }
+      /* Das gelandete Blatt bleibt liegen, bis die frische Seite darunter
+         gemalt ist — beide zeigen denselben Inhalt, der Wechsel ist unsichtbar.
+         Notausgang nach 1,2 s: schlimmstenfalls kurz ruhiges Papier. */
+      var fertigLief = false;
+      var fertig = function(){
+        if(fertigLief) return;
+        fertigLief = true;
+        if(sheet.parentNode) sheet.remove();
+      };
+      var bereit = frischeBilder.length
+        ? Promise.all(frischeBilder.map(function(im){
+            return (im.decode ? im.decode() : Promise.resolve())['catch'](function(){});
+          }))
+        : Promise.resolve();
+      bereit.then(function(){
+        requestAnimationFrame(function(){ requestAnimationFrame(fertig); });
+      });
+      setTimeout(fertig, 1200);
+    }
+
+    if(bEinzeln()){
+      /* Präsentation: oben gebunden, das Blatt klappt nach oben, keine Rückseite */
+      bBlattInhalt(sheet, richtung > 0 ? vorNr : (zu[1] || 0), false);
+      sheet.style.left = '0'; sheet.style.transformOrigin = 'center top';
+      if(richtung > 0){
+        /* nur bis zur Kante drehen und exakt dort verschwinden — das Ende der
+           Bewegung selbst schaltet, keine Uhr, die zu spät kommen kann */
+        sheet.style.animation = 'blattHochVorHalb ' + (DAUER/2) + 'ms cubic-bezier(.45,0,.55,1) forwards';
+        sheet.style.animationPlayState = 'paused';
+        bZweiBilder(function(){ sheet.style.animationPlayState = 'running'; });
+        bAnimEnde(sheet, function(){ sheet.style.visibility = 'hidden'; abschliessen(); });
+        setTimeout(abschliessen, DAUER + 900);
+      } else {
+        /* von der Kante herunterdrehen; sichtbar erst, wenn die Drehung beginnt */
+        sheet.style.visibility = 'hidden';
+        sheet.style.animation = 'blattHochZurueckHalb ' + (DAUER/2) + 'ms cubic-bezier(.45,0,.55,1) ' + (DAUER/2) + 'ms both';
+        sheet.addEventListener('animationstart', function(){ sheet.style.visibility = 'visible'; }, {once:true});
+        bAnimEnde(sheet, abschliessen);
+        setTimeout(abschliessen, DAUER + 900);
+      }
+    } else {
+      /* Vorwärts sehen wir zuerst die Vorderseite, rückwärts liegt das Blatt
+         links und wird von hinten gesehen — dann ist der Inhalt von Anfang an gespiegelt */
+      bBlattInhalt(sheet, vorNr, richtung < 0);
+      /* Zeigt das Blatt das Deckblatt, trägt es die Bindung — bis zur Kante.
+         Die Bindung wird zusätzlich in den Blattgrund gemalt: als eigene Ebene
+         kann sie beim ersten Umschlag für ein, zwei Bilder hinter die Seite
+         darunter rutschen, und dann blitzt an ihrer Stelle Weiss auf. Im Grund
+         des Blattes gehört sie zum Blatt und geht diesen Weg immer mit. */
+      if(richtung > 0 && bBlatt === 0){
+        sheet.appendChild(bRuecken());
+        bBindungInGrund(sheet);
+      }
+      var wurf = document.createElement('div');
+      wurf.className = 'wurf';
+      wurf.style.animation = 'wurfschatten ' + DAUER + 'ms cubic-bezier(.45,0,.55,1) forwards';
+      sheet.appendChild(wurf);
+      if(bSchmal()) sheet.style.left = '0';
+      sheet.style.transformOrigin = 'left center';
+
+      /* ── Kante ── genau in dem Moment, in dem das Blatt hochkant steht,
+         wechselt sein Inhalt auf die ankommende Seite — ausgelöst vom Ende der
+         ersten Halb-Drehung, nicht von einer Uhr. Die Uhr lief ab dem Aufbau,
+         die Drehung begann erst zwei Bilder später und dehnte sich unter Last:
+         der Wechsel kam sichtbar zu früh, die Seite sprang um und schien
+         zurückzufallen. */
+      var kanteLief = false;
+      function kante(){
+        if(kanteLief || !bNoch(g)) return;
+        kanteLief = true;
+        bBlattInhalt(sheet, nachNr, richtung > 0);
+        var rck = sheet.querySelector('.deckel-ruecken');
+        if(rck) rck.remove();
+        /* wird das Deckblatt wieder zugelegt, trägt das Blatt ab der Kante die Bindung */
+        if(richtung < 0 && neu === 0){
+          bBindungInGrund(sheet);
+          sheet.appendChild(bRuecken());
+        }
+        sheet.style.animation = (richtung > 0 ? 'blattVorB' : 'blattZurueckB') + ' ' + (DAUER/2) + 'ms cubic-bezier(.25,.45,.55,1) forwards';
+        bAnimEnde(sheet, abschliessen);
+        setTimeout(abschliessen, DAUER/2 + 900);
+      }
+
+      /* Das Blatt setzt angehalten ein und dreht erst los, wenn es nachweislich
+         gemalt ist. Am Start liegt es deckungsgleich über der stehenden Seite —
+         eine späte Malarbeit ist so unsichtbar, nichts stockt, nichts springt. */
+      sheet.style.animation = (richtung > 0 ? 'blattVorA' : 'blattZurueckA') + ' ' + (DAUER/2) + 'ms cubic-bezier(.45,0,.6,.55) forwards';
+      sheet.style.animationPlayState = 'paused';
+      bZweiBilder(function(){ sheet.style.animationPlayState = 'running'; });
+      bAnimEnde(sheet, kante);
+      setTimeout(kante, DAUER/2 + 900);
+    }
+    buchKoerper.appendChild(sheet);
+    /* der alte Zustand geht erst, wenn die neuen Bilder nachweislich malbar sind —
+       auch der Notausgang prüft das erst, statt blind zu räumen */
+    var altWeg = false;
+    var wegdamit = function(){
+      if(altWeg) return;
+      altWeg = true;
+      altKinder.forEach(function(el){ if(el.parentNode) el.remove(); });
+    };
+    bDecode([vorNr, nachNr, zu[0], zu[1]]).then(function(){
+      requestAnimationFrame(function(){ requestAnimationFrame(wegdamit); });
+    });
+    setTimeout(wegdamit, 900);
+    return true;
+  }
+
+  function buchOeffnen(index, vonEl){
+    var d = DOKUMENTE[index];
+    if(!d.slug) return;
+    /* alles, was von einem früheren Öffnen noch unterwegs ist, verfällt */
+    bGen++;
+    var g = bGen;
+    /* eine noch versteckte Karte eines früheren Öffnens wieder zeigen */
+    if(bZuKarte && bZuKarte !== vonEl) bZuKarte.style.visibility = '';
+    if(vonEl) bZuKarte = vonEl;
+    var warOffen = buch.classList.contains('an');
+    /* Reste eines abgebrochenen Rückflugs aufräumen: Kopf, Fuss und Grund
+       dürfen nicht halb ausgeblendet stehen bleiben */
+    [buch.querySelector('.buch-kopf'), buch.querySelector('.buch-fuss'),
+     document.getElementById('buchVor'), document.getElementById('buchZurueck'),
+     document.getElementById('buchGrund')].forEach(function(el){
+      if(el){ el.style.transition = ''; el.style.opacity = ''; }
+    });
+    bDok = index; bBlatt = 0; bLinks = null;
+    bDreht = false; bWartet = 0; bSchliesst = false; bFliegt = false;
+    buchTitel.textContent = d.name;
+    /* Das Fenster zum Mitnehmen vorbereiten: Google Docs nur, wo es eines gibt */
+    holenName.textContent = d.name;
+    /* Der Dateiname steht am Server selbst — Safari übernimmt den Namen aus dem
+       Verweis nicht, sondern nimmt immer den der Datei. */
+    var dateiname = 'Grand Beau Rivage x Tasty Studios - ' + d.datei + '.pdf';
+    holenPdf.href = 'assets/pdf/' + encodeURIComponent(dateiname);
+    holenPdf.setAttribute('download', dateiname);
+    var docsAdresse = /^https:\/\/docs\.google\.com\//.test(d.url || '') ? d.url : '';
+    holenDocs.href = docsAdresse || '#';
+    holenDocs.style.display = docsAdresse ? '' : 'none';
+    holenZu();
+    bLinks = bLinkKarten[d.slug] || null;
+
+    /* Sofort einfrieren — aber den Raum noch NICHT öffnen. Der dunkle Schleier
+       des Buchraums begann sonst schon beim Klick überzublenden, während das
+       fliegende Blatt noch auf sein Bild wartete: in dieser Lücke dunkelte die
+       Karte sichtbar ab. Der Schleier startet erst unten in aufbauen(), wenn
+       das Blatt fertig über der Karte liegt. */
+    bAktiv = true;
+    if(!warOffen){
+      /* der verschwindende Scrollbalken darf die Seite dahinter nicht verschieben */
+      var sb = window.innerWidth - document.documentElement.clientWidth;
+      /* Die Reihe dahinter rastet je Dokument ein. Wird das Scrollen beim Schliessen
+         wieder freigegeben, sucht sich der Browser sonst die nächste Raste und
+         zieht die ganze Seite dorthin — dabei springt die Mappe weg und der
+         Aufbau blitzt einmal durch. Merken, aussetzen, hinterher exakt zurück. */
+      bScrollMerk = window.pageYOffset;
+      document.documentElement.style.scrollSnapType = 'none';
+      document.body.style.overflow = 'hidden';
+      if(sb > 0) document.body.style.paddingRight = sb + 'px';
+    }
+    var aufbauen = function(){
+      if(!bNoch(g)) return;    /* inzwischen wurde etwas anderes geöffnet */
+      buch.classList.add('an');
+      buch.setAttribute('aria-hidden','false');
+      bMessen(); bZeichnen();
+      bAnkunft(vonEl, function(){
+        /* der Deckel klappt auf: aus der geschlossenen Mappe wird die erste Doppelseite */
+        if(bNoch(g) && bBlatt === 0) bUmblaettern(1);
+      });
+      bAlleVorladen(d.slug, d.seiten);
+    };
+    var los = false;
+    var einmal = function(){ if(los) return; los = true; aufbauen(); };
+    bDecode([1, 2, 3]);
+    bDecode([1]).then(einmal);
+    setTimeout(einmal, 900);   /* ein hängendes Bild darf nichts blockieren */
+  }
+
+  /* Ein Bild vollständig laden UND entschlüsseln — erst dann ist es sofort malbar */
+  var bBilder = {}, bBilderFolge = [];
+  function bDecode(nrs){
+    var arr = [];
+    nrs.forEach(function(n){
+      if(!n) return;
+      var u = bPfad(n);
+      if(bBilder[u]) return;
+      var im = new Image(); im.src = u;
+      bBilder[u] = im;
+      bBilderFolge.push(u);
+      while(bBilderFolge.length > 8) delete bBilder[bBilderFolge.shift()];
+      if(im.decode) arr.push(im.decode()['catch'](function(){}));
+    });
+    return Promise.all(arr);
+  }
+
+  /* Alle Seiten eines Dokuments im Hintergrund holen, damit beim Blättern
+     nichts nachlädt. Vier gleichzeitig, der Reihe nach. */
+  function bAlleVorladen(slug, anzahl){
+    if(bGeladen[slug]) return;
+    bGeladen[slug] = true;
+    var n = 1, offen = 0;
+    function weiter(){
+      while(offen < 4 && n <= anzahl){
+        var nr = n++; offen++;
+        var im = new Image();
+        im.onload = im.onerror = function(){ offen--; weiter(); };
+        im.src = 'assets/seiten/' + slug + '/' + String(nr).padStart(3,'0') + '.webp';
+      }
+    }
+    weiter();
+  }
+  /* Die Mappe gleitet von ihrem Platz in die Mitte, danach klappt die linke Seite auf.
+     Alles über transform, ohne Ein- und Ausblenden. */
+  function bAnkunft(vonEl, danach){
+    var g = bGen;
+    var rechts = buchKoerper.querySelector('.seite.rechts');
+    var links  = buchKoerper.querySelector('.seite.links');
+    if(!rechts) return;
+    /* die linke Seite bleibt verborgen — sie erscheint erst, wenn der Deckel aufklappt */
+    if(links) links.style.visibility = 'hidden';
+    var ziel = rechts.getBoundingClientRect();
+    var start = vonEl ? vonEl.getBoundingClientRect() : null;
+
+    var gelandet = false;
+    var landen = function(){
+      if(gelandet || !bNoch(g)) return;
+      gelandet = true;
+      rechts.style.transition = ''; rechts.style.transform = '';
+      rechts.style.background = '';
+      bFliegt = false;
+      if(danach) danach();
+    };
+
+    if(!(start && start.width > 4)){
+      setTimeout(landen, 500);
+      return;
+    }
+
+    bFliegt = true;   /* während des Anflugs wird nicht geblättert und nicht gerollt */
+    var sx = start.width / ziel.width, sy = start.height / ziel.height;
+    var dx = (start.left + start.width/2) - (ziel.left + ziel.width/2);
+    var dy = (start.top + start.height/2) - (ziel.top + ziel.height/2);
+    rechts.style.transformOrigin = 'center center';
+    rechts.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
+    rechts.style.transition = 'none';
+    /* Die fliegende Seite liegt exakt über der Karte. Solange ihr Titelbild
+       nicht gemalt ist, bleibt sie durchsichtig — ihr Papiergrund läge sonst
+       als leeres Blatt über der Karte: das Titelbild „blinkte" beim Klick und
+       wirkte leer, obwohl es noch zu sehen war. Der Papiergrund der übrigen
+       Seiten bleibt unberührt. */
+    var deckImg = rechts.querySelector('img');
+    if(deckImg && !(deckImg.complete && deckImg.naturalWidth > 0)){
+      rechts.style.background = 'transparent';
+      var deckDa = function(){ if(bNoch(g)) rechts.style.background = ''; };
+      (deckImg.decode ? deckImg.decode()['catch'](function(){}) : Promise.resolve()).then(deckDa);
+      deckImg.addEventListener('load', deckDa, {once:true});
+    }
+
+    /* Der Flug beginnt erst, wenn das Deckblatt entschlüsselt ist und zwei
+       Bilder lang gemalt deckungsgleich über der Karte lag. Die Karte tritt
+       erst ab, wenn der Flug nachweislich begonnen hat — vorher gab es unter
+       Last einen Moment, in dem weder Karte noch Blatt zu sehen war: das
+       kurze Verschwinden des Dokuments im Klickmoment. */
+    var img = rechts.querySelector('img');
+    var flog = false;
+    var fliegen = function(){
+      if(flog || !bNoch(g)) return;
+      flog = true;
+      bZweiBilder(function(){
+        if(!bNoch(g)){ bFliegt = false; return; }
+        var weg = false;
+        var abtreten = function(){ if(weg) return; weg = true; if(vonEl) vonEl.style.visibility = 'hidden'; };
+        /* Die Karte tritt exakt in dem Bild ab, in dem der Flug nachweislich
+           läuft — dann deckt das Blatt sie noch fast vollständig. Ein fester
+           Timer versteckte sie unter Last, bevor überhaupt ein Flug-Bild
+           erzeugt war: genau das Blinken im Klick-Moment. */
+        var startLage = getComputedStyle(rechts).transform;
+        rechts.style.transition = 'transform 1.15s cubic-bezier(.22,.61,.36,1)';
+        rechts.style.transform = 'translate(0,0) scale(1,1)';
+        (function flugWacht(){
+          if(weg || !bNoch(g)) return;
+          if(getComputedStyle(rechts).transform !== startLage){ abtreten(); return; }
+          requestAnimationFrame(flugWacht);
+        })();
+        setTimeout(abtreten, 700);
+        rechts.addEventListener('transitionend', function(e){ if(e.target === rechts) landen(); }, {once:true});
+        setTimeout(landen, 1500);
+      });
+    };
+    (img && img.decode ? img.decode()['catch'](function(){}) : Promise.resolve()).then(fliegen);
+    setTimeout(fliegen, 1400);
+  }
+
+  /* Die Mappe legt sich zurück an ihren Platz in der Reihe */
+  /* Vom Ende her: der linke Stapel klappt nach rechts zu, obenauf liegt das
+     Deckblatt mit der Bindung — erst danach beginnt der Rückflug */
+  function bZuklappen(danach){
+    var alt = bPaar(bBlatt);
+    var g = bGen;
+    var altKinder = Array.prototype.slice.call(buchKoerper.children);
+    altKinder.forEach(function(el){ el.classList.add('veraltet'); });
+
+    if(bSchmal()){ bBlatt = 0; bZeichnen(); if(danach) danach(); return; }
+
+    var sheet = document.createElement('div');
+    sheet.style.width = bMasse.b + 'px';
+    sheet.style.height = bMasse.h + 'px';
+
+    /* Auch hier schaltet das Ende der Bewegung selbst, keine Uhr */
+    var zuEnde = false;
+    var abschluss = function(){
+      if(zuEnde || !bNoch(g)) return;
+      zuEnde = true;
+      bBlatt = 0;
+      bZeichnen();
+      if(danach) danach();
+    };
+
+    if(bEinzeln()){
+      buchKoerper.appendChild(bSeite('rechts', alt[1]));
+      sheet.className = 'blatt-um oben';
+      bBlattInhalt(sheet, 1, false);
+      sheet.style.left = '0'; sheet.style.transformOrigin = 'center top';
+      sheet.style.visibility = 'hidden';
+      sheet.style.animation = 'blattHochZurueckHalb ' + (DAUER/2) + 'ms cubic-bezier(.45,0,.55,1) ' + (DAUER/2) + 'ms both';
+      sheet.addEventListener('animationstart', function(){ sheet.style.visibility = 'visible'; }, {once:true});
+      bAnimEnde(sheet, abschluss);
+      setTimeout(abschluss, DAUER + 900);
+    } else {
+      buchKoerper.appendChild(bSeite('rechts', alt[1]));
+      sheet.className = 'blatt-um';
+      bBlattInhalt(sheet, alt[0], true);
+      sheet.style.transformOrigin = 'left center';
+      /* erste Hälfte bis zur Kante, dort wechselt der Inhalt aufs Deckblatt */
+      var kanteLief = false;
+      var kante = function(){
+        if(kanteLief || !bNoch(g)) return;
+        kanteLief = true;
+        bBlattInhalt(sheet, 1, false);
+        bBindungInGrund(sheet);
+        sheet.appendChild(bRuecken());
+        sheet.style.animation = 'blattZurueckB ' + (DAUER/2) + 'ms cubic-bezier(.25,.45,.55,1) forwards';
+        bAnimEnde(sheet, abschluss);
+        setTimeout(abschluss, DAUER/2 + 900);
+      };
+      sheet.style.animation = 'blattZurueckA ' + (DAUER/2) + 'ms cubic-bezier(.45,0,.6,.55) forwards';
+      sheet.style.animationPlayState = 'paused';
+      bZweiBilder(function(){ sheet.style.animationPlayState = 'running'; });
+      bAnimEnde(sheet, kante);
+      setTimeout(kante, DAUER/2 + 900);
+      var wurf = document.createElement('div');
+      wurf.className = 'wurf';
+      wurf.style.animation = 'wurfschatten ' + DAUER + 'ms cubic-bezier(.45,0,.55,1) forwards';
+      sheet.appendChild(wurf);
+    }
+    buchKoerper.appendChild(sheet);
+
+    var altWeg = false;
+    var wegdamit = function(){
+      if(altWeg) return;
+      altWeg = true;
+      altKinder.forEach(function(el){ if(el.parentNode) el.remove(); });
+    };
+    bDecode([alt[0], alt[1], 1]).then(function(){
+      requestAnimationFrame(function(){ requestAnimationFrame(wegdamit); });
+    });
+    setTimeout(wegdamit, 900);
+  }
+
+  function buchZurueckLegen(){
+    if(bSchliesst) return;
+    bSchliesst = true;
+    /* liegen gebliebene alte Zustände sofort räumen, dann den aktuellen greifen */
+    var reste = buchKoerper.querySelectorAll('.veraltet');
+    for(var q0 = 0; q0 < reste.length; q0++) reste[q0].remove();
+    if(bBlatt !== 0){ bZuklappen(bFlugZurueck); return; }
+    bFlugZurueck();
+  }
+
+  function bFlugZurueck(){
+    var g = bGen;
+    var rechts = buchKoerper.querySelector('.seite.rechts');
+    var links  = buchKoerper.querySelector('.seite.links');
+    if(!rechts || !bZuKarte){ buchSchliessen(); return; }
+    var ziel = rechts.getBoundingClientRect();
+    var karte = bZuKarte.getBoundingClientRect();
+    /* die linke Seite geht ohne Umweg weg, das Blatt fährt in einem Zug zurück */
+    if(links) links.style.visibility = 'hidden';
+    var kopf = buch.querySelector('.buch-kopf'), fuss = buch.querySelector('.buch-fuss');
+    [kopf, fuss, document.getElementById('buchVor'), document.getElementById('buchZurueck')].forEach(function(el){
+      if(el){ el.style.transition = 'opacity .45s ease'; el.style.opacity = '0'; }
+    });
+    if(karte.width > 4){
+      var sx = karte.width / ziel.width, sy = karte.height / ziel.height;
+      var dx = (karte.left + karte.width/2) - (ziel.left + ziel.width/2);
+      var dy = (karte.top + karte.height/2) - (ziel.top + ziel.height/2);
+      rechts.style.transformOrigin = 'center center';
+      rechts.style.transition = 'transform 1.1s cubic-bezier(.45,0,.55,1)';
+      requestAnimationFrame(function(){
+        rechts.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
+      });
+      setTimeout(function(){
+        rechts.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
+      }, 20);
+    }
+    /* nur der Raum blendet ab — das Blatt bleibt sichtbar, bis es an seinem Platz ist */
+    var grund = document.getElementById('buchGrund');
+    if(grund){ grund.style.transition = 'opacity 1.05s cubic-bezier(.45,0,.55,1)'; grund.style.opacity = '0'; }
+    setTimeout(function(){
+      /* wurde inzwischen etwas Neues geöffnet, darf der alte Rückflug
+         das frische Buch nicht mehr schliessen */
+      if(!bNoch(g)) return;
+      /* Das Blatt liegt jetzt exakt auf seiner Karte — der Überbau verschwindet
+         ohne Übergang, die Karte darunter ist identisch: nahtloser Wechsel.
+         Aufgeräumt wird erst danach, im Verborgenen. */
+      buchSchliessen();
+      if(grund){ grund.style.transition = ''; grund.style.opacity = ''; }
+      [kopf, fuss, document.getElementById('buchVor'), document.getElementById('buchZurueck')].forEach(function(el){
+        if(el){ el.style.transition = ''; el.style.opacity = ''; }
+      });
+    }, 1150);
+  }
+
+  function buchSchliessen(){
+    bGen++;   /* alles, was von Drehung, Anflug oder Rückflug noch unterwegs ist, verfällt */
+    bDreht = false; bWartet = 0; bSchliesst = false; bFliegt = false; bAktiv = false;
+    /* die Karte tritt wieder in die Reihe — genau in dem Moment, in dem das
+       Blatt darüber verschwindet, deshalb ohne sichtbaren Wechsel */
+    if(bZuKarte) bZuKarte.style.visibility = '';
+    holenZu();
+    document.body.style.paddingRight = '';
+    buch.classList.remove('an');
+    buch.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    /* genau dorthin zurück, wo die Reihe stand — und erst danach das Einrasten
+       wieder zulassen, sonst zieht der Browser die Seite zur nächsten Raste */
+    window.scrollTo(0, bScrollMerk);
+    requestAnimationFrame(function(){
+      window.scrollTo(0, bScrollMerk);
+      requestAnimationFrame(function(){
+        document.documentElement.style.scrollSnapType = '';
+      });
+    });
+    bDok = -1;
+    /* Die Seitenbilder der Mappe geben ihren Platz erst frei, wenn sie aus der
+       Seite verschwinden. Unsichtbar ist die Ansicht bereits — hier wird nur
+       aufgeräumt, damit Safari den Bildspeicher nicht bis zum Absturz hält. */
+    setTimeout(function(){
+      if(bDok < 0){
+        buchKoerper.innerHTML = '';
+        bBilder = {}; bBilderFolge = [];
+      }
+    }, 320);
+  }
+  function buchWechseln(richtung){
+    var i = bDok, n = DOKUMENTE.length, z = 0;
+    do { i = (i + richtung + n) % n; z++; } while(!DOKUMENTE[i].slug && z < n);
+    if(DOKUMENTE[i].slug) buchOeffnen(i);
+  }
+
+  /* ── Das Fenster, in dem die Form gewählt wird ── */
+  function holenAuf(){ holen.classList.add('an'); holen.setAttribute('aria-hidden','false'); }
+  function holenZu(){ holen.classList.remove('an'); holen.setAttribute('aria-hidden','true'); }
+  buchLaden.addEventListener('click', function(e){ e.stopPropagation(); holenAuf(); });
+  document.getElementById('holenAbbruch').addEventListener('click', function(e){ e.stopPropagation(); holenZu(); });
+  /* Klicks im Fenster dürfen nicht als „neben das Buch" gelten */
+  holen.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(!e.target.closest('.holen-feld')) holenZu();
+  });
+  holenDocs.addEventListener('click', function(){ setTimeout(holenZu, 120); });
+  holenPdf.addEventListener('click', function(){ setTimeout(holenZu, 120); });
+
+  document.getElementById('buchZu').addEventListener('click', buchSchliessen);
+  /* Klick neben das Buch schliesst die Ansicht — über die Lage, nicht über das Ziel */
+  buch.addEventListener('click', function(e){
+    if(bSchliesst) return;
+    if(holen.classList.contains('an')) return;
+    if(e.target.closest('.buch-kopf') || e.target.closest('.buch-pfeil') || e.target.closest('.verweis')) return;
+    var r = buchKoerper.getBoundingClientRect();
+    var drin = e.clientX >= r.left - 8 && e.clientX <= r.right + 8 &&
+               e.clientY >= r.top - 8  && e.clientY <= r.bottom + 8;
+    if(!drin){ buchSchliessen(); return; }
+    /* auf dem Buch: links zurück, rechts weiter */
+    var mitte = r.left + r.width/2;
+    var richtung = e.clientX < mitte ? -1 : 1;
+    if(richtung < 0 && bBlatt === 0){ buchZurueckLegen(); return; }
+    if(richtung > 0 && bBlatt >= bBlaetterZahl() - 1){ buchZurueckLegen(); return; }
+    bUmblaettern(richtung);
+  });
+  document.getElementById('buchVor').addEventListener('click', function(e){ e.stopPropagation(); buchWechseln(1); });
+  document.getElementById('buchZurueck').addEventListener('click', function(e){ e.stopPropagation(); buchWechseln(-1); });
+  /* Blättern über das Scrollrad: eine Bewegung = ein Blatt */
+  var bZuKarte = null;      /* die Karte, aus der das Buch geöffnet wurde */
+  var radSumme = 0, radZeit = 0, radGesperrt = false;
+  buch.addEventListener('wheel', function(e){
+    e.preventDefault();
+    if(bSchliesst) return;
+    if(holen.classList.contains('an')) return;
+    var jetzt = Date.now();
+    var neueBewegung = (jetzt - radZeit > 260);
+    radZeit = jetzt;
+    if(neueBewegung){ radSumme = 0; radGesperrt = false; }
+    /* Eine Bewegung blättert genau ein Blatt. Der Nachlauf eines Wisches liefert
+       sekundenlang weitere Rad-Werte — die stapelten sich früher zu drei, vier
+       Blättern pro Wisch und wirkten wie ein Eigenleben der Seiten. Erst eine
+       Pause macht die Hand wieder frei. */
+    if(bDreht || bFliegt){ radSumme = 0; radGesperrt = true; return; }
+    if(radGesperrt) return;
+    radSumme += e.deltaY;
+    if(Math.abs(radSumme) > 42){
+      var r = radSumme > 0 ? 1 : -1;
+      radSumme = 0;
+      radGesperrt = true;
+      /* ganz am Anfang zurück = Mappe schliessen und zurück in die Reihe */
+      if(r < 0 && bBlatt === 0){ buchZurueckLegen(); return; }
+      if(r > 0 && bBlatt >= bBlaetterZahl() - 1){ buchZurueckLegen(); return; }
+      bUmblaettern(r);
+    }
+  }, {passive:false});
+
+  /* Auf dem Telefon: wischen */
+  var tippY = null;
+  buch.addEventListener('touchstart', function(e){ tippY = e.touches[0].clientY; }, {passive:true});
+  buch.addEventListener('touchend', function(e){
+    if(tippY === null) return;
+    var d = tippY - e.changedTouches[0].clientY;
+    if(Math.abs(d) > 40 && !holen.classList.contains('an')) bUmblaettern(d > 0 ? 1 : -1);
+    tippY = null;
+  }, {passive:true});
+  addEventListener('keydown', function(e){
+    if(!buch.classList.contains('an')) return;
+    /* steht das Fenster offen, gilt Escape zuerst ihm */
+    if(holen.classList.contains('an')){ if(e.key === 'Escape') holenZu(); return; }
+    if(e.key === 'Escape') buchSchliessen();
+    if(e.key === 'ArrowRight') bUmblaettern(1);
+    if(e.key === 'ArrowLeft') bUmblaettern(-1);
+  });
+  addEventListener('resize', function(){
+    /* solange der Raum noch nicht offen ist, baut der laufende Öffnungsweg
+       selbst mit frischen Massen — hier nichts entwerten */
+    if(bDok < 0 || !buch.classList.contains('an')) return;
+    /* Der Neuaufbau wirft ein gerade fliegendes Blatt mitsamt seiner Animation
+       weg — ohne diesen Schnitt wartete die Steuerung ewig auf deren Ende und
+       kein Blättern ging mehr. */
+    bGen++;
+    bDreht = false; bWartet = 0; bFliegt = false;
+    bMessen(); bZeichnen();
+  });
+
+  function klemm(v,a,b){ return v < a ? a : (v > b ? b : v); }
+
+  function hoehe(){
+    fahrt.style.height = ((N-1) * PRO_DOK + window.innerHeight) + 'px';
+    /* je Dokument ein Rastpunkt */
+    var alte = fahrt.querySelectorAll('.raste');
+    for(var a = 0; a < alte.length; a++) alte[a].remove();
+    for(var i = 0; i < N; i++){
+      var r = document.createElement('div');
+      r.className = 'raste';
+      r.style.top = (i * PRO_DOK) + 'px';
+      r.style.height = PRO_DOK + 'px';
+      fahrt.appendChild(r);
+    }
+  }
+
+  /* Kartengrössen setzen (auch nach Fenstergrössen-Wechsel) */
+  function karten_massieren(){
+    grundmasse();
+    karten.forEach(function(K){
+      var m = K.dok.quer ? QUER : HOCH;
+      K.el.style.width = m.b + 'px';
+      K.el.style.height = m.h + 'px';
+    });
+  }
+  karten_massieren();
+
+  var ziel = 0, ist = 0, laeuft = false, letzterName = '';
+
+  function messen(){
+    /* Solange die Buchansicht offen ist, steht die Reihe vollkommen still.
+       Ihr Nachlauf lief sonst nach dem Klick weiter und ihre Zeichenschleife
+       setzt jeden Takt die Sichtbarkeit jeder Karte neu — sie versteckte die
+       vorderste Karte über die Tiefen-Schwelle und überschrieb das gezielte
+       Verstecken beim Anflug: das Dokument verschwand im Klickmoment. */
+    if(bAktiv || buch.classList.contains('an')){ laeuft = false; zuletzt = 0; return; }
+    var oben = fahrt.offsetTop;
+    var weg  = fahrt.offsetHeight - window.innerHeight;
+    var roh  = (window.pageYOffset - oben) / (weg || 1);
+    ziel = klemm(roh, 0, 1);
+
+    var sicht = 0;
+    if(roh < 1.12){
+      sicht = 1;
+      if(roh < 0){
+        /* Überblendung am Bildschirm gemessen: beginnt eine halbe Höhe vor der
+           Fahrt, ist bei ihrem Beginn voll da — der Hero bleibt oben unberührt */
+        var vorFahrt = (oben - window.pageYOffset) / window.innerHeight;
+        sicht = klemm((0.55 - vorFahrt) / 0.55, 0, 1);
+      }
+      if(roh > 1) sicht = 1 - (roh-1)/0.12;
+    }
+    sicht = klemm(sicht, 0, 1);
+    buehne.style.opacity = sicht.toFixed(3);
+    /* Das Haus bleibt hinter der Startseite und tritt ab, sobald die Fahrt beginnt */
+    var heroWeg = klemm(1 - window.pageYOffset / (window.innerHeight * 0.85), 0, 1);
+    raum.style.opacity = heroWeg.toFixed(3);
+    schleier.style.opacity = heroWeg.toFixed(3);
+    heroKopf.style.transform = '';
+    heroKopf.style.opacity = '';
+    /* Das Haus am Fluss kommt erst, wenn die Bühne restlos weg ist */
+    var untenAn = klemm((roh - 1.14) / 0.18, 0, 1);
+    untenRaum.style.opacity = untenAn.toFixed(3);
+    untenSchleier.style.opacity = untenAn.toFixed(3);
+    if(sicht > 0.01) buehne.classList.remove('aus'); else buehne.classList.add('aus');
+    schritt();          /* sofort ein Bild — unabhängig vom Animationstakt */
+    wecken();
+  }
+
+  function wecken(){ if(!laeuft){ laeuft = true; requestAnimationFrame(takt); } }
+
+  /* Zeitbasiert: die Bewegung läuft gleich schnell, egal wie oft gerechnet wird */
+  var zuletzt = 0;
+  function schritt(){
+    var jetzt = (window.performance && performance.now) ? performance.now() : +new Date();
+    var dt = zuletzt ? Math.min(80, jetzt - zuletzt) : 16;
+    zuletzt = jetzt;
+    var f = 1 - Math.exp(-dt/95);          /* Nachlauf, ruhig */
+    ist += (ziel - ist) * f;
+    if(Math.abs(ziel - ist) < 0.0004) ist = ziel;
+    return zeichnen();
+  }
+
+  function zeichnen(){
+    /* Bildausschnitt: das vordere Dokument sitzt bei ZIEL_X / ZIEL_Y */
+    var offX = window.innerWidth * VERSATZ_X;
+    var offY = HOCH.h * VERSATZ_Y;
+
+    var tx = -ist * (N-1) * STEP_X + offX;
+    var ty = -ist * (N-1) * STEP_Y + offY;
+    var tz = -ist * (N-1) * STEP_Z;
+    spur.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,' + tz + 'px)';
+
+    var ruht = Math.abs(ziel - ist) < 0.0004;
+
+    /* Der Auftritt läuft über das Scrollen: q ist die Stelle in der Reihe.
+       Das Dokument, das gerade dran ist, dreht sich von selbst frontal heraus;
+       alles, was davor liegt, tritt nach unten aus dem Bild. */
+    var q = ist * (N-1);
+    var vorn = null, vornWert = 1e9;
+
+    for(var k = 0; k < karten.length; k++){
+      var K = karten[k];
+      var d = K.i - q;                       /* 0 = dieses Dokument ist dran */
+
+      /* Auftritt: dreht sich beim Herankommen frontal und bleibt frontal,
+         bis es nach unten abtritt — es wippt nie zurück */
+      var t = klemm((0.62 - d) / 0.50, 0, 1);
+      t = t*t*(3 - 2*t);                     /* weiche Kurve, kein Knick */
+
+      /* Was vorbei ist, sinkt nach unten aus dem Bild */
+      var wg = klemm((-d - 0.30) / 0.55, 0, 1);
+      wg = wg*wg*(3 - 2*wg);
+
+      var x = K.i*STEP_X - AUF_X * t;
+      var y = K.i*STEP_Y - AUF_Y * t + WEG_Y * wg;
+      var z = K.i*STEP_Z + AUF_Z * t;
+
+      K.el.style.transform =
+        'translate3d(' + x + 'px,' + y + 'px,' + z + 'px) ' +
+        'rotateY(' + (DREH * (1 - t)) + 'deg)';
+      K.el.style.visibility = (wg > 0.985 || z + tz > PERSPEKTIVE - 220) ? 'hidden' : 'visible';
+
+      var naehe = Math.abs(d);
+      if(vorn === null || naehe < vornWert){ vornWert = naehe; vorn = K; }
+    }
+
+    /* Der Name gehört zu dem Dokument, das gerade seinen Auftritt hat */
+    if(vorn && vornWert < 0.75){
+      if(vorn.dok.name !== letzterName){
+        letzterName = vorn.dok.name;
+        /* ohne Übergang nach unten zurückspringen, dann neu einschweben */
+        tafel.classList.add('reset');
+        tafel.classList.remove('sichtbar');
+        tTitel.textContent = vorn.dok.name;
+        tArt.textContent = vorn.dok.art;
+        tInhalt.innerHTML = (vorn.dok.punkte || []).map(function(z){ return '<li>' + z + '</li>'; }).join('');
+        void tafel.offsetWidth;
+        tafel.classList.remove('reset');
+        requestAnimationFrame(function(){ tafel.classList.add('sichtbar'); });
+      } else {
+        tafel.classList.add('sichtbar');
+      }
+    } else {
+      letzterName = '';
+      tafel.classList.remove('sichtbar');
+    }
+
+    return ruht;
+  }
+
+  function takt(){
+    /* auch ein bereits laufender Nachlauf haelt an, sobald das Buch offen ist */
+    if(bAktiv || buch.classList.contains('an')){ laeuft = false; zuletzt = 0; return; }
+    var ruht = true;
+    try { ruht = schritt(); } catch(e) { ruht = true; }
+    if(ruht){ laeuft = false; zuletzt = 0; return; }
+    requestAnimationFrame(takt);
+  }
+
+  function aufbauen(){ hoehe(); karten_massieren(); messen(); ist = ziel; zeichnen(); }
+
+  /* Kontakt-Knöpfe: der erste Klick zeigt Adresse bzw. Nummer, erst der
+     zweite löst E-Mail oder Anruf aus — vorher steht nur das Wort da */
+  Array.prototype.forEach.call(document.querySelectorAll('.kontakt-weg'), function(w){
+    w.addEventListener('click', function(e){
+      if(!w.classList.contains('offen')){
+        e.preventDefault();
+        w.classList.add('offen');
+      }
+    });
+  });
+
+  /* Link-Karten der Dokumente einmal vorab holen */
+  DOKUMENTE.forEach(function(d){
+    if(!d.slug) return;
+    fetch('assets/seiten/' + d.slug + '/links.json')
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ if(j) bLinkKarten[d.slug] = j; })
+      .catch(function(){});
+  });
+
+  /* Texte schweben von unten ein — auf der Startseite gestaffelt, weiter unten beim Erreichen */
+  (function(){
+    var kopf = ['header img.logo','header h1','header .untertitel','header .zierlinie','header .intro','header .hinweis'];
+    kopf.forEach(function(w, i){
+      var el = document.querySelector(w);
+      if(!el) return;
+      el.classList.add('auf');
+      setTimeout(function(){ el.classList.add('da'); }, 220 + i*190);
+    });
+    var spaeter = document.querySelectorAll('section.text h2, section.text .punkt, section.text p.flatt, .faq details, footer img.marke, footer .name, footer .kanaele');
+    for(var k = 0; k < spaeter.length; k++) spaeter[k].classList.add('auf');
+    if('IntersectionObserver' in window){
+      var beob = new IntersectionObserver(function(eintraege){
+        eintraege.forEach(function(e, i){
+          if(!e.isIntersecting) return;
+          var el = e.target;
+          setTimeout(function(){ el.classList.add('da'); }, i * 120);
+          beob.unobserve(el);
+        });
+      }, {threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+      for(var m = 0; m < spaeter.length; m++) beob.observe(spaeter[m]);
+    } else {
+      for(var n = 0; n < spaeter.length; n++) spaeter[n].classList.add('da');
+    }
+  })();
+
+  aufbauen();
+  addEventListener('scroll', messen, {passive:true});
+  addEventListener('resize', aufbauen);
+  addEventListener('load', aufbauen);
+  setTimeout(aufbauen, 300);
+})();
+</script>
+
+</body>
+</html>
